@@ -1,0 +1,58 @@
+<div class="modal-content">
+    <form [formGroup]="formMedicamentos" (ngSubmit)="submitApplication(formMedicamentos.value)" novalidate [ngClass]="{'was-validated': validate}">
+    <div class="modal-header">
+        <h5 class="modal-title">Medicamentos</h5>
+        <button class="btn-close" type="button" (click)="cerrar()"></button>
+    </div>
+    <div class="modal-body">
+        <div class="row">
+            <div class="col-md-4">
+                <div class="mb-3">
+                  <label class="col-form-label" for="fc">Tipo:</label>
+                  <input type="hidden" formControlName="id">
+                  <select class="form-control" name="" id="" formControlName="tipo" required>
+                    <option value="Betabloquedadores">Betabloquedadores</option>
+                    <option value="ieca">IECA</option>
+                    <option value="diureticos">Diureticos</option>
+                  </select>
+                  <div class="invalid-feedback" *ngIf="formMedicamentos.get('tipo')?.hasError('required') && formMedicamentos.get('tipo')?.touched">
+                    Selecciona el tipo de medicamento
+                  </div>
+              </div>
+              </div>
+              <div class="col-md-4">
+                <div class="mb-3">
+                  <label class="col-form-label" for="fc">Medicamento:</label>
+                  <input type="text" class="form-control" formControlName="nombre" required maxlength="40" minlength="3">
+                  <div class="invalid-feedback" *ngIf="formMedicamentos.get('nombre')?.hasError('required') && formMedicamentos.get('nombre')?.touched">
+                    Ingresa el nombre del medicamento
+                  </div>
+                  <div class="invalid-feedback" *ngIf="formMedicamentos.get('nombre')?.hasError('minlength') && formMedicamentos.get('nombre')?.touched">
+                    La longitud minima requerida es 3 caracteres
+                  </div>
+              </div>
+              </div>
+              <div class="col-md-4">
+                <div class="mb-3">
+                  <label class="col-form-label" for="fc">Dosis:</label>
+                 <input type="text" class="form-control" formControlName="dosis" required maxlength="100" minlength="3">
+                 <div class="invalid-feedback" *ngIf="formMedicamentos.get('dosis')?.hasError('required') && formMedicamentos.get('dosis')?.touched">
+                  Ingresa la dosis del medicamento
+                </div>
+                <div class="invalid-feedback" *ngIf="formMedicamentos.get('dosis')?.hasError('minlength') && formMedicamentos.get('dosis')?.touched">
+                  La longitud minima requerida es 3 caracteres
+                </div>
+              </div>
+              </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button class="btn btn-secondary" type="button" (click)="cerrar()">Cerrar</button>
+        <button class="btn btn-primary" type="submit">Enviar</button>
+    </div>
+  </form>
+  </div>
+  
+
+
+

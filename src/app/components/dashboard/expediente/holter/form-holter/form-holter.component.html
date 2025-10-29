@@ -1,0 +1,350 @@
+<div class="modal-content">
+  <form [formGroup]="this.FormHolter" novalidate [ngClass]="{'was-validated' : validate}" (submit)="submit(this.FormHolter.value)">
+    <div class="modal-header">
+      <h5 class="modal-title">Holter</h5>
+      <button class="btn-close" type="button" (click)="cerrar()"></button>
+    </div>
+    <div class="modal-body">
+      <!-- Grupo 1: Datos generales -->
+      <h6>Datos Generales</h6>
+      <div class="row">
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label class="col-form-label" for="tiene_holter">¿Tiene Holter?</label>
+            <input type="hidden" formControlName="id">
+            <select name="tiene_holter" class="form-control" formControlName="tiene_holter" required>
+              <option value="1">Sí</option>
+              <option value="0">No</option>
+            </select>
+            <div class="invalid-feedback" *ngIf="FormHolter.get('tiene_holter')?.hasError('required') && FormHolter.get('tiene_holter')?.touched">
+              Valor requerido
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label class="col-form-label" for="p_arritmias">¿Presentó arritmias?</label>
+            <select name="p_arritmias" class="form-control" formControlName="p_arritmias" required>
+              <option value="1">Sí</option>
+              <option value="0">No</option>
+            </select>
+            <div class="invalid-feedback" *ngIf="FormHolter.get('p_arritmias')?.hasError('required') && FormHolter.get('p_arritmias')?.touched">
+              Valor requerido
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grupo 2: Extrasístoles y Porcentajes -->
+      <h6>Extrasístoles y Porcentajes</h6>
+      <div class="row">
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label class="col-form-label" for="extrasistoles">Extrasístoles auriculares:</label>
+            <select name="extrasistoles" class="form-control" formControlName="extrasistoles">
+              <option value="1">Sí</option>
+              <option value="0">No</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label class="col-form-label" for="porc_ea">Porcentaje de extrasístoles auriculares (EA):</label>
+            <input id="porc_ea" class="form-control" type="number" formControlName="porc_ea" min="0" max="100">
+            <div class="invalid-feedback" *ngIf="FormHolter.get('porc_ea')?.hasError('min') && FormHolter.get('porc_ea')?.touched">
+              El valor debe ser mayor a 0.
+            </div>
+            <div class="invalid-feedback" *ngIf="FormHolter.get('porc_ea')?.hasError('max') && FormHolter.get('porc_ea')?.touched">
+              El valor de no puede exceder 100.
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label class="col-form-label" for="ext_vent">Extrasístoles ventriculares:</label>
+            <select name="ext_vent" class="form-control" formControlName="ext_vent">
+              <option value="1">Sí</option>
+              <option value="0">No</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label class="col-form-label" for="porc_ev">Porcentaje de extrasístoles ventriculares (EV):</label>
+            <input id="porc_ev" class="form-control" type="number" formControlName="porc_ev" min="0" max="100">
+            <div class="invalid-feedback" *ngIf="FormHolter.get('porc_ev')?.hasError('min') && FormHolter.get('porc_ev')?.touched">
+              El valor debe ser mayor a 0.
+            </div>
+            <div class="invalid-feedback" *ngIf="FormHolter.get('porc_ev')?.hasError('max') && FormHolter.get('porc_ev')?.touched">
+              El valor de no puede exceder 100.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grupo 3: Duplicaciones y Bigeminismos -->
+      <h6>Dupletas y Bigeminismos</h6>
+      <div class="row">
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label class="col-form-label" for="dupl_au">No de dupletas auriculares:</label>
+            <input id="dupl_au" class="form-control" type="number" formControlName="dupl_au" min="1" max="100">
+            <div class="invalid-feedback" *ngIf="FormHolter.get('dupl_au')?.hasError('min') && FormHolter.get('dupl_au')?.touched">
+              El valor debe ser mayor o igual a 1.
+            </div>
+            <div class="invalid-feedback" *ngIf="FormHolter.get('dupl_au')?.hasError('max') && FormHolter.get('dupl_au')?.touched">
+              El valor de no puede exceder 100.
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label class="col-form-label" for="bigeminismo_au">Episodios de Bigeminismo auricular:</label>
+            <input id="bigeminismo_au" class="form-control" type="number" formControlName="bigeminismo_au" min="1" max="100">
+            <div class="invalid-feedback" *ngIf="FormHolter.get('bigeminismo_au')?.hasError('min') && FormHolter.get('bigeminismo_au')?.touched">
+              El valor debe ser mayor o igual a 1.
+            </div>
+            <div class="invalid-feedback" *ngIf="FormHolter.get('bigeminismo_au')?.hasError('max') && FormHolter.get('bigeminismo_au')?.touched">
+              El valor de no puede exceder 100.
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label class="col-form-label" for="dupl_ven">No Dupletas ventriculares:</label>
+            <input id="dupl_ven" class="form-control" type="number" formControlName="dupl_ven" max="100" min="1">
+            <div class="invalid-feedback" *ngIf="FormHolter.get('dupl_ven')?.hasError('min') && FormHolter.get('dupl_ven')?.touched">
+              El valor debe ser mayor o igual a 1.
+            </div>
+            <div class="invalid-feedback" *ngIf="FormHolter.get('dupl_ven')?.hasError('max') && FormHolter.get('dupl_ven')?.touched">
+              El valor de no puede exceder 100.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grupo 4: Bigeminismos y Taquicardias -->
+      <h6>Bigeminismos y Taquicardias</h6>
+      <div class="row">
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label class="col-form-label" for="bigeminismo_ven">Episodios de bigeminismo ventricular:</label>
+            <input id="bigeminismo_ven" class="form-control" type="number" formControlName="bigeminismo_ven" min="1" max="100">
+            <div class="invalid-feedback" *ngIf="FormHolter.get('bigeminismo_ven')?.hasError('min') && FormHolter.get('bigeminismo_ven')?.touched">
+              El valor debe ser mayor o igual a 1.
+            </div>
+            <div class="invalid-feedback" *ngIf="FormHolter.get('bigeminismo_ven')?.hasError('max') && FormHolter.get('bigeminismo_ven')?.touched">
+              El valor de no puede exceder 100.
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label class="col-form-label" for="taq_vent">Taquicardia ventricular:</label>
+            <select name="taq_vent" class="form-control" formControlName="taq_vent">
+              <option value="1">Sí</option>
+              <option value="0">No</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label class="col-form-label" for="fibri_vent">Fibrilación ventricular:</label>
+            <select name="fibri_vent" class="form-control" formControlName="fibri_vent">
+              <option value="1">Sí</option>
+              <option value="0">No</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grupo 5: Pausas y Bloqueos -->
+      <h6>Pausas y Bloqueos</h6>
+      <div class="row">
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label class="col-form-label" for="pausas_no">Pausas:</label>
+            <select name="pausas_no" class="form-control" formControlName="pausas_no">
+              <option value="1">Sí</option>
+              <option value="0">No</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label class="col-form-label" for="pausas_1_5">Pausas de 1.5 segundos:</label>
+            <input id="pausas_1_5" class="form-control" type="number" formControlName="pausas_1_5" min="1" max="100">
+            <div class="invalid-feedback" *ngIf="FormHolter.get('pausas_1_5')?.hasError('min') && FormHolter.get('pausas_1_5')?.touched">
+              El valor debe ser mayor o igual a 1.
+            </div>
+            <div class="invalid-feedback" *ngIf="FormHolter.get('pausas_1_5')?.hasError('max') && FormHolter.get('pausas_1_5')?.touched">
+              El valor de no puede exceder 100.
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label class="col-form-label" for="pausas_2">Pausas de 2 segundos:</label>
+            <input id="pausas_2" class="form-control" type="number" formControlName="pausas_2" min="1" max="100">
+            <div class="invalid-feedback" *ngIf="FormHolter.get('pausas_2')?.hasError('min') && FormHolter.get('pausas_2')?.touched">
+              El valor debe ser mayor o igual a 1.
+            </div>
+            <div class="invalid-feedback" *ngIf="FormHolter.get('pausas_2')?.hasError('max') && FormHolter.get('pausas_2')?.touched">
+              El valor de no puede exceder 100.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label class="col-form-label" for="pausa_m_larga">Pausa más larga (ms):</label>
+            <input id="pausa_m_larga" class="form-control" type="number" formControlName="pausa_m_larga" min="1" max="700">
+            <div class="invalid-feedback" *ngIf="FormHolter.get('pausas_2')?.hasError('min') && FormHolter.get('pausas_2')?.touched">
+              El valor debe ser mayor o igual a 1.
+            </div>
+            <div class="invalid-feedback" *ngIf="FormHolter.get('pausas_2')?.hasError('max') && FormHolter.get('pausas_2')?.touched">
+              El valor de no puede exceder 700.
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label class="col-form-label" for="bav_no">Bloqueo auriculoventricular (BAV):</label>
+            <select name="bav_no" class="form-control" formControlName="bav_no">
+              <option value="1">Sí</option>
+              <option value="0">No</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label class="col-form-label" for="bav_1">BAV de primer grado:</label>
+            <select name="bav_1" class="form-control" formControlName="bav_1">
+              <option value="1">Sí</option>
+              <option value="0">No</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label class="col-form-label" for="bav_2g1">BAV de segundo grado tipo 1:</label>
+            <select name="bav_2g1" class="form-control" formControlName="bav_2g1">
+              <option value="1">Sí</option>
+              <option value="0">No</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label class="col-form-label" for="bav_2g2">BAV de segundo grado tipo 2:</label>
+            <select name="bav_2g2" class="form-control" formControlName="bav_2g2">
+              <option value="1">Sí</option>
+              <option value="0">No</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label class="col-form-label" for="bav_3g">BAV de tercer grado:</label>
+            <select name="bav_3g" class="form-control" formControlName="bav_3g">
+              <option value="1">Sí</option>
+              <option value="0">No</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grupo 6: Taquicardias y Pruebas -->
+      <h6>Taquicardias y Pruebas</h6>
+      <div class="row">
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label class="col-form-label" for="taq_a">Taquicardia auricular:</label>
+            <select name="taq_a" class="form-control" formControlName="taq_a">
+              <option value="1">Sí</option>
+              <option value="0">No</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label class="col-form-label" for="prueb_viskin">Prueba de Viskin:</label>
+            <select name="prueb_viskin" class="form-control" formControlName="prueb_viskin">
+              <option value="1">Sí</option>
+              <option value="0">No</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label class="col-form-label" for="viskin_positivo">¿Viskin positivo?</label>
+            <select name="viskin_positivo" class="form-control" formControlName="viskin_positivo">
+              <option value="1">Sí</option>
+              <option value="0">No</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grupo 7: QTc -->
+      <h6>Intervalo QTc</h6>
+      <div class="row">
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label class="col-form-label" for="qtc_fc_min">QTc en frecuencia cardíaca mínima (ms):</label>
+            <input id="qtc_fc_min" class="form-control" type="number" formControlName="qtc_fc_min" required max="700" min="200">
+            <div class="invalid-feedback" *ngIf="FormHolter.get('qtc_fc_min')?.hasError('min') && FormHolter.get('qtc_fc_min')?.touched">
+              El valor debe ser mayor o igual a 200.
+            </div>
+            <div class="invalid-feedback" *ngIf="FormHolter.get('qtc_fc_min')?.hasError('max') && FormHolter.get('qtc_fc_min')?.touched">
+              El valor de no puede exceder 700.
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label class="col-form-label" for="qtc_fc_prom">QTc en frecuencia cardíaca promedio (ms):</label>
+            <input id="qtc_fc_prom" class="form-control" type="number" formControlName="qtc_fc_prom" required min="200" max="700">
+            <div class="invalid-feedback" *ngIf="FormHolter.get('qtc_fc_prom')?.hasError('min') && FormHolter.get('qtc_fc_prom')?.touched">
+              El valor debe ser mayor o igual a 200.
+            </div>
+            <div class="invalid-feedback" *ngIf="FormHolter.get('qtc_fc_prom')?.hasError('max') && FormHolter.get('qtc_fc_prom')?.touched">
+              El valor de no puede exceder 700.
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label class="col-form-label" for="qtc_fc_max">QTc en frecuencia cardíaca máxima (ms):</label>
+            <input id="qtc_fc_max" class="form-control" type="number" formControlName="qtc_fc_max" required min="200" max="700">
+            <div class="invalid-feedback" *ngIf="FormHolter.get('qtc_fc_max')?.hasError('min') && FormHolter.get('qtc_fc_max')?.touched">
+              El valor debe ser mayor o igual a 200.
+            </div>
+            <div class="invalid-feedback" *ngIf="FormHolter.get('qtc_fc_max')?.hasError('max') && FormHolter.get('qtc_fc_max')?.touched">
+              El valor de no puede exceder 700.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Observaciones -->
+      <div class="row">
+        <div class="col-md-8">
+          <div class="mb-3">
+            <label class="col-form-label" for="observaciones">Observaciones:</label>
+            <textarea id="observaciones" class="form-control" formControlName="observaciones"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" type="button" (click)="cerrar()">Cerrar</button>
+      <button class="btn btn-primary" type="submit">Enviar</button>
+    </div>
+  </form>
+</div>

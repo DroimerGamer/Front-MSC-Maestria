@@ -1,0 +1,38 @@
+<div class="card">
+    <div class="card-header">
+        <h5>Usuarios</h5>
+    </div>
+
+<div class="table-responsive">
+    <table class="table">
+        <thead>
+            <tr class="border-bottom-primary">
+                <th scope="col">id</th>
+                <th scope="col">Usuario</th>
+                <th scope="col">tipo</th>
+                <th scope='col'>opciones</th>
+            </tr>
+        </thead>
+        <tbody>
+           
+            <tr *ngFor="let user of this.users">
+                <td>{{ user.id }}</td>
+                <td>{{ user.username }}</td>
+                <td>{{ user.tipo }}</td>
+                <td>
+                  <button class="btn btn-danger me-2" (click)="borrar(user.id)"><i class="fa fa-times"></i> </button>
+                  <button class="btn btn-warning me-2" (click)="editar(user.id)"><i class="fa fa-pencil-square-o"></i> </button>
+                  <button class="btn btn-success" (click)="changepass(user.id)"><i class="fa fa-key"></i> </button>
+                </td>
+              </tr>
+        </tbody>
+    </table>
+</div>
+<div class="row mt-5">
+    <div class="col-md-4">
+        <button class="btn btn-success" type="button" (click)="modalUsu()">Agregar Usuario</button>
+    </div> 
+    <div class="col-md-4"></div>
+    <div class="col-md-4"></div>
+</div>
+</div>

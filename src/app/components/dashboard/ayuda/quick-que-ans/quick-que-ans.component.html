@@ -1,0 +1,15 @@
+<ng-container ngbAccordion>
+    <div class="card" ngbAccordionItem *ngFor="let acc of accordion1">
+        <div class="card-header" ngbAccordionHeader>
+            <h5 class="mb-0">
+                <button class="btn btn-link collapsed" ngbAccordionButton>
+                     {{acc.title}}</button>
+            </h5>
+        </div>
+        <div class="collapse" ngbAccordionCollapse>
+            <div class="card-body" ngbAccordionBody>
+                <p>{{acc.content}}</p>
+            </div>
+        </div>
+    </div>
+</ng-container>

@@ -1,0 +1,17 @@
+<div class="card o-hidden">
+  <div class="card-body">
+    <div class="d-flex static-widget">
+      <div class="flex-grow-1">
+        <h6 class="font-roboto">{{item.name}}</h6>
+        <h4 class="mb-0 counter">{{item.price}}</h4>
+      </div>
+      <svg-icon [src]="item.svg"></svg-icon>
+    </div>
+    <div class="progress-widget">
+      <div class="progress sm-progress-bar progress-animate">
+        <div class="{{item.class}}" role="progressbar" [style.width]="item.style"><span class="animate-circle"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

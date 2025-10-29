@@ -1,0 +1,48 @@
+<div class="modal-content">
+  <div class="modal-header">
+    <h5 class="modal-title">Datos del Procedimiento</h5>
+    <button class="btn-close" type="button" (click)="close()"></button>
+  </div>
+  <div class="modal-body">
+    <div class="row">
+      <div class="col-md-4">
+        <h6>Información General</h6>
+        <p>ID: <b>{{ procedimiento?.id }}</b></p>
+        <p>ID Expediente: <b>{{ procedimiento?.idexpediente }}</b></p>
+        <p>Dio Descarga DAI: <b>{{ procedimiento?.dio_desc_dai ? 'Sí' : 'No' }}</b></p>
+        <p>Fecha Descarga: <b>{{ procedimiento?.fecha_desc | date }}</b></p>
+        <p>Número de Descargas: <b>{{ procedimiento?.n_desc }}</b></p>
+        <p>Cambio de Medicación: <b>{{ procedimiento?.cambio_med ? 'Sí' : 'No' }}</b></p>
+        <p>Aumento de Dosis de Medicación: <b>{{ procedimiento?.aumento_dosis_med ? 'Sí' : 'No' }}</b></p>
+        <p>Fecha Siguiente Descarga: <b>{{ procedimiento?.fecha_sig_desc | date }}</b></p>
+      </div>
+      <div class="col-md-4">
+        <h6>Dispositivos y Tratamientos</h6>
+        <p>Resincronizador: <b>{{ procedimiento?.resincronizador ? 'Sí' : 'No' }}</b></p>
+        <p>Fecha de Colocación del Dispositivo: <b>{{ procedimiento?.fec_coloc_disp | date }}</b></p>
+        <p>Tiempo entre Diagnóstico y Colocación: <b>{{ procedimiento?.tiempo_ent_dx_coloc }}</b></p>
+        <p>Rechazo de Trasplante: <b>{{ procedimiento?.rechazo_trans ? 'Sí' : 'No' }}</b></p>
+        <p>Biopsia Miocárdica: <b>{{ procedimiento?.biopsia_mio ? 'Sí' : 'No' }}</b></p>
+        <p>Cuántas Biopsias: <b>{{ procedimiento?.cuantas_bio }}</b></p>
+        <p>Arritmias: <b>{{ procedimiento?.arrimias ? 'Sí' : 'No' }}</b></p>
+        <p>Tipos de Arritmia: <b>{{  getTipoArritmia(procedimiento?.tipos_arrimia) }}</b></p>
+      </div>
+      <div class="col-md-4">
+        <h6>Resultados y Observaciones</h6>
+        <p>Evidencia de Holter: <b>{{ procedimiento?.evidencia_holter ? 'Sí' : 'No' }}</b></p>
+        <p>Taquicardia Ventricular: <b>{{ procedimiento?.tv ? 'Sí' : 'No' }}</b></p>
+        <p>Taquicardia Ventricular en Holter: <b>{{ procedimiento?.tv_ev_holter ? 'Sí' : 'No' }}</b></p>
+        <p>Fibrilación Ventricular: <b>{{ procedimiento?.fv ? 'Sí' : 'No' }}</b></p>
+        <p>Fibrilación Ventricular en Holter: <b>{{ procedimiento?.fv_ev_holter ? 'Sí' : 'No' }}</b></p>
+        <p>Manejo de Fibrilación/Taquicardia Ventricular: <b>{{ procedimiento?.fv_tv_manejo ? 'Sí' : 'No' }}</b></p>
+        <p>Síncope: <b>{{ procedimiento?.sincope ? 'Sí' : 'No' }}</b></p>
+        <p>Evento Maligno: <b>{{ procedimiento?.evento_maligno ? 'Sí' : 'No' }}</b></p>
+        <p>Secuelas: <b>{{ procedimiento?.secuelas ? 'Sí' : 'No' }}</b></p>
+        <p>Observaciones: <b>{{ procedimiento?.observaciones }}</b></p>
+      </div>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <button class="btn btn-secondary" type="button" (click)="close()">Cerrar</button>
+  </div>
+</div>

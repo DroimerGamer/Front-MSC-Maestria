@@ -1,0 +1,38 @@
+<div class="card">
+    <div class="card-header">
+        <h5>Holter</h5>
+    </div>
+
+<div class="table-responsive">
+    <table class="table">
+        <thead>
+            <tr class="border-bottom-primary">
+                <th scope="col">Id</th>
+                <th scope="col">Holter</th>
+                <th scope="col">Opciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let holt of holter" >
+                <td>{{holt.id}}</td>
+                <td>{{holt.tiene_holter == 1? 'Si':'No'}} </td>
+                <td>
+                    <button class="btn btn-primary me-2" (click)="getDetalleModal(holt.id)"><i class="fa fa-eye"></i></button>
+                    <button class="btn btn-success me-2" (click)="editar(holt.id)" ><i class="fa fa-pencil-square-o"></i></button>
+                    <button class="btn btn-danger me-2" (click)="eliminar(holt.id)" ><i class="fa fa-times-circle"></i></button>
+                </td>
+            </tr>
+            <tr *ngIf="holter.length == 0 ">            
+                <td colspan="4" style="text-align: center">No hay datos de holter asociados</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+<div class="row mt-5">
+    <div class="col-md-4">
+        <button class="btn btn-primary" type="button" (click)="modalHolter()">Agregar datos de holter</button>
+    </div> 
+    <div class="col-md-4"></div>
+    <div class="col-md-4"></div>
+</div>
+</div>

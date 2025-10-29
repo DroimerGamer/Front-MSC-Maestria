@@ -1,0 +1,103 @@
+<div class="modal-content">
+  <div class="modal-header">
+    <h5 class="modal-title">Datos del Holter</h5>
+    <button class="btn-close" type="button" (click)="close()"></button>
+  </div>
+  <div class="modal-body">
+    <p>ID: <b>{{ holter?.id }}</b></p>
+    <p>ID Expediente: <b>{{ holter?.idexpedientes }}</b></p>
+    <p>Tiene Holter: <b>{{ holter?.tiene_holter ? 'Sí' : 'No' }}</b></p>
+    
+    <div class="table-responsive">
+      <table class="table">
+        <thead class="thead-light">
+          <tr>
+            <th>Arritmias y Extrasístoles</th>
+            <th>Dupletas y Bigeminismo</th>
+            <th>Taquicardia y Fibrilación</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <p>Porcentaje de Arritmias: <b>{{ holter?.p_arritmias }}</b></p>
+              <p>Extrasístoles: <b>{{ holter?.extrasistoles }}</b></p>
+              <p>Porcentaje EA: <b>{{ holter?.porc_ea }}</b></p>
+              <p>Extrasístoles Ventriculares: <b>{{ holter?.ext_vent }}</b></p>
+              <p>Porcentaje EV: <b>{{ holter?.porc_ev }}</b></p>
+            </td>
+            <td>
+              <p>Dupletas Auriculares: <b>{{ holter?.dupl_au }}</b></p>
+              <p>Bigeminismo Auricular: <b>{{ holter?.bigeminismo_au }}</b></p>
+              <p>Dupletas Ventrículo: <b>{{ holter?.dupl_ven }}</b></p>
+              <p>Bigeminismo Ventricular: <b>{{ holter?.bigeminismo_ven }}</b></p>
+            </td>
+            <td>
+              <p>Taquicardia Ventrícular: <b>{{ holter?.taq_vent==0 ? 'No' : 'Sí' }}</b></p>
+              <p>Fibrilación Ventrícular: <b>{{ holter?.fibri_vent==0 ? 'No' : 'Sí' }}</b></p>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-bordered">
+        <thead class="thead-light">
+          <tr>
+            <th>Pausas</th>
+            <th>Bloqueo Auriculoventricular (BAV)</th>
+            <th>Prueba Viskin</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <p>Pausas Nocturnas: <b>{{ holter?.pausas_no==0 ? 'No' : 'Sí' }}</b></p>
+              <p>No de pausas de 1.5s: <b>{{ holter?.pausas_1_5 }}</b></p>
+              <p>No de pausas de 2s: <b>{{ holter?.pausas_2 }}</b></p>
+              <p>Pausa más larga: <b>{{ holter?.pausa_m_larga }}</b></p>
+            </td>
+            <td>
+              <p>BAV No: <b>{{ holter?.bav_no==0 ? 'No' : 'Sí' }}</b></p>
+              <p>BAV Grado 1: <b>{{ holter?.bav_1==0 ? 'No' : 'Sí' }}</b></p>
+              <p>BAV 2G1: <b>{{ holter?.bav_2g1==0 ? 'No' : 'Sí' }}</b></p>
+              <p>BAV 2G2: <b>{{ holter?.bav_2g2==0 ? 'No' : 'Sí' }}</b></p>
+              <p>BAV Grado 3: <b>{{ holter?.bav_3g==0 ? 'No' : 'Sí' }}</b></p>
+            </td>
+            <td>
+              <p>Prueba Viskin: <b>{{ holter?.prueb_viskin==0 ? 'No' : 'Sí' }}</b></p>
+              <p>Viskin Positivo: <b>{{ holter?.viskin_positivo==0 ? 'No' : 'Sí' }}</b></p>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-bordered">
+        <thead class="thead-light">
+          <tr>
+            <th>Intervalo QT Corregido (QTC)</th>
+            <th>Observaciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <p>QTC FC Mínima: <b>{{ holter?.qtc_fc_min }}</b></p>
+              <p>QTC FC Promedio: <b>{{ holter?.qtc_fc_prom }}</b></p>
+              <p>QTC FC Máxima: <b>{{ holter?.qtc_fc_max }}</b></p>
+            </td>
+            <td>
+              <p>Observaciones: <b>{{ holter?.observaciones }}</b></p>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <button class="btn btn-secondary" type="button" (click)="close()">Cerrar</button>
+  </div>
+</div>

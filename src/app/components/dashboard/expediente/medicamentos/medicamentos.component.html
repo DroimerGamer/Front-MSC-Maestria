@@ -1,0 +1,40 @@
+<div class="card">
+    <div class="card-header">
+        <h5>Medicamentos</h5>
+    </div>
+   
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr class="border-bottom-primary">
+                    <th scope="col">Tipo de medicamento</th>
+                    <th scope="col">Nombre del medicamento</th>
+                    <th scope="col">Opciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let medic of medicamentos" >
+                    <td>{{medic.tipo}}</td>
+                    <td>{{medic.nombre}} </td>
+                    <td>
+                        <button class="btn btn-primary me-2" (click)="getDetalle(medic.id)"><i class="fa fa-eye"></i></button>
+                        <button class="btn btn-success me-2" (click)="editar(medic.id)" ><i class="fa fa-pencil-square-o"></i></button>
+                        <button class="btn btn-danger me-2" (click)="eliminar(medic.id)" ><i class="fa fa-times-circle"></i></button>
+                    </td>
+                </tr>
+                <tr *ngIf="medicamentos.length == 0 ">            
+                    <td colspan="4" style="text-align: center">No hay datos de medicamentos asociados</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="row mt-5">
+        <div class="col-md-4">
+            <button class="btn btn-primary" type="button" (click)="medicamentosModal()">Agregar medicamentos</button>
+        </div>
+        <div class="col-md-4"></div>
+        <div class="col-md-4"></div>
+    </div>
+</div>
+
+

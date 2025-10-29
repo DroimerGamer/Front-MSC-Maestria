@@ -1,0 +1,109 @@
+<div class="col-md-10 offset-md-1 mt-5">
+  <div class="card-header pb-0">
+    <div class="card-body">
+      <form [formGroup]="formPacientes"  novalidate [ngClass]="{'was-validated' : validate}" (ngSubmit)="submitApplication(formPacientes.value)">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label" for="validationDefault01">Nombre:</label>
+            <input class="form-control" id="validationDefault01" type="text" formControlName="nombre" placeholder="Nombre" required="">
+            <div class="valid-tooltip">
+                Correcto
+              </div>
+              <div class="invalid-feedback">Por favor, ingrese el nombre del paciente.</div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="validationDefault02">Apellidos:</label>
+            <input class="form-control" id="validationDefault02" type="text" formControlName="apellidos" placeholder="Apellidos" required="">
+            <div class="invalid-feedback">Por favor, ingrese los apellidos.</div>
+          </div> 
+        </div>
+        <div class="row g-3">
+          <div class="col-md-6 mb-3">
+            <label class="form-label" for="validationDefault03">Sexo:</label>
+            <div class="form-check">
+              <input class="form-check-input"  formControlName="sexo" type="radio" name="sexo" value="H" id="validationDefault03" required>
+              <label class="form-check-label" for="flexCheckDefault">
+                Hombre
+              </label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input"  formControlName="sexo" type="radio" name="sexo" value="M" id="validationDefault03" required checked>
+              <label class="form-check-label" for="flexCheckChecked">
+                Mujer
+              </label>
+              <div class="invalid-feedback">Por favor, seleccione el sexo del paciente.</div>
+            </div>
+            </div> 
+            <div class="col-md-6"> 
+              <label class="form-label" for="validationDefault04">Estatus</label>
+              <select class="form-control" formControlName="estatus" id="estatus" name="estatus">
+                <option value="1">Activo</option>
+                <option value="0">Inactivo</option>
+              </select>
+              <div class="invalid-feedback">Por favor, ingrese el estatus del paciente.</div>
+            </div>
+          <div class="col-md-6"> 
+            <label class="form-label" for="validationDefault05">Fecha de nacimiento</label>
+            <input class="form-control" id="validationDefault05" formControlName="fecha_nac" type="date" placeholder="Fecha" >
+            <div class="invalid-feedback">Por favor, seleccione la fecha de nacimiento.</div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="validationDefault06">Peso (Kg)</label>
+            <input class="form-control" id="validationDefault06" formControlName="peso" min="0" type="text" placeholder="Peso" >
+            <div class="invalid-feedback">Por favor, agregue el peso del paciente (kg).</div>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label" for="validationDefault07">Talla (cm)</label>
+            <input class="form-control" id="validationDefault07" formControlName="talla"  type="text" placeholder="Talla" >
+            <div class="invalid-feedback">Por favor, agregue la talla del paciente (cm).</div>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label" for="validationDefault08">SDG (Semanas de gestación)</label>
+            <input class="form-control" id="validationDefault08" formControlName="sdg"  type="text" placeholder="SDG" >
+            <div class="invalid-feedback">Por favor, inserte el sdg.</div>
+          </div>
+        </div>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="col-form-label">Entidad federativa</div>
+            <select  class="form-control" formControlName="origen" placeholder="Entidad federativa" required="">
+              <option selected>Open this select menu</option>
+              <option *ngFor="let option of origen" [value]="option.id">
+                          {{ option.entidad }}
+              </option>
+            </select> 
+            <div class="invalid-feedback">Por favor, seleccione el estado.</div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="validationDefault09">Nombre Hospital de referencia:</label>
+            <select class="form-control" formControlName="h_ref" id="h_ref" name="h_ref">
+              <option value="1">CMNSXXI</option>
+              <option value="2">HGMDEL</option>
+              <option value="3">INP</option>
+              <option value="4">MTY</option>
+              <option value="5">ISSSTE</option>
+              <option value="6">Niño Poblano</option>
+              <option value="7">Gto</option>
+              <option value="8">Particular CDMX</option>
+              <option value="9">pediatrico Sinaloa</option>
+              <option value="10">Hospital Veracruz</option>
+              <option value="11">Pediatrico Chiapas</option>
+              <option value="12">peditrico Tabasco</option>
+              <option value="13">part. Ags</option>
+              <option value="14">Hospital Municipal Huehetoca</option>
+              <option value="15">Instituto Nacional de Perinatologia</option>
+              <option value="16">Facultad de medicina UNAM</option>
+              <option value="17">Hospital Infantil de Morelia</option>
+              <option value="18">Otro</option>
+          </select>
+            <div class="invalid-feedback">Por favor, ingrese el nombre del hospital de referencia.</div>
+          </div>
+        </div>
+        <div class="row mt-3 pb-3">
+          <div class="col-md-4">
+            <input class="btn btn-primary" type="submit">
+          </div>
+        </div>
+      </form>
+    </div>
+</div>

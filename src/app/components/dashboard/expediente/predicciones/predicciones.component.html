@@ -1,0 +1,59 @@
+<div class="card">
+    <div class="card-header">
+        <h5>Predicción de riesgo</h5>
+    </div>
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr class="border-bottom-primary">
+                    <th scope="col">Id</th>
+                    <th scope="col">Predicción de riesgo</th>
+                    <th scope="col">Fecha</th>
+                    <th scope="col">Opciones</th>
+                </tr>
+            </thead>
+            <tbody>
+               <tr *ngFor="let item of predicciones">
+                <td>{{item.id}}</td>
+                <td> {{ item.diagnostico > 70 ? 'Alto' : (item.diagnostico > 40 ? 'Medio' : 'Bajo') }}</td>
+                <td>{{item.fecha}}</td>
+                <td>
+                    <button class="btn btn-primary me-2" (click)="detallePred(item.id)"><i class="fa fa-search"></i></button>
+                    <button class="btn btn-danger ms-2" (click)="eliminar(item.id)"><i class="fa fa-times-circle"></i></button>
+                </td>
+                
+               </tr>
+               <tr *ngIf="predicciones.length == 0 ">            
+                <td colspan="4" style="text-align: center">No hay predicciones asociadas</td>
+        </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="row mt-5">
+        <div class="col-md-4">
+            <button class="btn btn-primary" type="button" (click)="simpleModal()">Generar Predicción</button>
+        </div>
+        <div class="col-md-4"></div>
+        <div class="col-md-4"></div>
+    </div>
+    <div>
+        
+    </div>
+    <div *ngIf="predic == true">
+        Content to render when condition is true.
+        <div class="row">
+            <div class="col-md-12">
+                <app-result></app-result>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6">
+                <app-linechart></app-linechart>
+            </div>
+            <div class="col-md-6">
+                <app-fc-grafic></app-fc-grafic>
+            </div>
+            
+        </div>
+    </div>
+</div>

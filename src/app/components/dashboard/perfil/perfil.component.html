@@ -1,0 +1,45 @@
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Perfil de Usuario</h5>
+       
+    </div>
+    <div class="card-body">
+        <div class="row mb-3">
+            <div class="col-md-2 font-weight-bold">
+                Nombre:
+            </div>
+            <div class="col-md-10">
+                {{this.usu.first_name}}
+            </div>
+        </div>
+        <div class="row mb-3">
+            <div class="col-md-2 font-weight-bold">
+                Apellidos:
+            </div>
+            <div class="col-md-10">
+                {{this.usu.last_name}}
+            </div>
+        </div>
+        <div class="row mb-3">
+            <div class="col-md-2 font-weight-bold">
+                Email:
+            </div>
+            <div class="col-md-10">
+                {{this.usu.email}}
+            </div>
+        </div>
+    </div>
+    <div class="card-footer">
+        <div>
+            <a  (click)="editar(this.usu.id)" class="btn btn-link">
+                <i class="fas fa-edit"></i> Editar Información
+            </a>
+            <a  class="btn btn-link" (click)="password(this.usu.id)">
+                <i class="fas fa-key"></i> Cambiar Contraseña
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Asegúrate de incluir Font Awesome para los íconos -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">

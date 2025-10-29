@@ -1,0 +1,115 @@
+{
+  "name": "Riesgo MSC",
+  "children": [
+   {
+    "name": "Patrón brugada",
+    "children": [
+     {
+      "name": "Si", "value":1
+     },{
+      "name": "No", "value":0
+     }
+    ]
+   },
+   {
+    "name": "Evidencia de FV o AV",
+    "children": [
+     {
+      "name": "Si", "value":1
+     },{
+      "name": "No", "value":0
+     }
+    ]
+   },
+   {
+    "name": "Síncope",
+    "children": [
+     {
+      "name": "Si", "value":1
+     },{
+      "name": "No", "value":0
+     }
+    ]
+   },
+   {
+    "name": "Ausencia de pulso",
+    "children": [
+     {
+      "name": "Si", "value":1
+     },{
+      "name": "No", "value":0
+     }
+    ]
+   },
+   {
+    "name": "Reanimación o desfibrilación",
+    "children": [
+     {
+      "name": "Si", "value":1
+     },{
+      "name": "No", "value":0
+     }
+    ]
+   },
+   {
+    "name": "Taquicardia o arritmia",
+    "children": [
+     {
+      "name": "Si", "value":1
+     },{
+      "name": "No", "value":0
+     }
+    ]
+   },
+   {
+    "name": "Historia familiar de MSC",
+    "children": [
+     {
+      "name": "Si", "value":1
+     },{
+      "name": "No", "value":0
+     }
+    ]
+   },
+   {
+    "name": "Historia de enf asociadas a MSC",
+    "children": [
+     {
+      "name": "Si", "value":1
+     },{
+      "name": "No", "value":0
+     }
+    ]
+   },
+   {
+    "name": "Diagnóstico de enf asociada a MSC",
+    "children": [
+     {
+      "name": "Si", "value":1
+     },{
+      "name": "No", "value":0
+     }
+    ]
+   },
+   {
+    "name": "Mutación genética patogénica",
+    "children": [
+     {
+      "name": "Si", "value":1
+     },{
+      "name": "No", "value":0
+     }
+    ]
+   },
+   {
+    "name": "Evento de MSC en el pasado",
+    "children": [
+     {
+      "name": "Si", "value":1
+     },{
+      "name": "No", "value":0
+     }
+    ]
+   }
+  ]
+ }

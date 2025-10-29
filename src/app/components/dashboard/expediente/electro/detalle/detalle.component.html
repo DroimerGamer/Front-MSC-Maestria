@@ -1,0 +1,84 @@
+<div class="email-right-aside bookmark-tabcontent">
+    <div class="card email-body">
+      <div class="ps-0">
+        <div class="tab-content">
+          <div class="tab-pane fade active show" id="pills-created" role="tabpanel" aria-labelledby="pills-created-tab">
+            <div class="card mb-0">
+              <div class="card-header">
+                <h5 class="mb-0">Datos de electrocardiograma </h5>
+                <button class="btn-close" type="button" (click)="close()"></button>
+                
+              </div>
+              <div class="card-body p-0">
+                <div class="taskadd">
+                  <div class="table-responsive">
+                    <table class="table" id="table-electro">
+                      <tr>
+                        <td>
+                          <p class="task_desc_0 p-0">Edad: <b>{{Electro?.edad}}</b></p>
+                        </td>
+                        <td>
+                          <p class="task_desc_0 p-0">Frecuencia cardiaca: <b>{{Electro?.fc}}</b></p>
+                        </td>
+                        <td>
+                          <p class="task_desc_0 p-0">QRS: <b>{{Electro?.qrs}}</b></p>
+                        </td> 
+                        <td>
+                            <p class="task_desc_0 p-0">Pr: <b>{{Electro?.pr}}</b></p>
+                          </td>                  
+                      </tr>
+                      <tr>
+                        <td>
+                            <p class="task_desc_0 p-0">Qt en DII: <b>{{Electro?.qt_dii}}</b> </p>
+                        </td>
+                        <td>
+                            <p class="task_desc_0 p-0">Qtc en DII: <b>{{Electro?.qtc_dii}}</b></p>
+                        </td>
+                        <td>
+                            <p class="task_desc_0 p-0">Tpe en V4: <b>{{Electro?.tpe_v4}}</b></p>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                            <p class="task_desc_0 p-0">Tpec en V4: <b>{{Electro?.tpec_v4}}</b></p>
+                        </td>
+                        <td>
+                            <p class="task_desc_0 p-0">Qtc en DII: <b>{{Electro?.tpecqtc}}</b></p>
+                        </td>
+                        <td>
+                            <p class="task_desc_0 p-0">T normal: <b>{{Electro?.t_normal}}</b></p>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                            <p class="task_desc_0 p-0">ST Normal: <b>{{Electro?.st_normal}}</b></p>
+                        </td>
+                        <td>
+                            <p class="task_desc_0 p-0">QT más prologado: <b>{{Electro?.qt_mas_prolong}}</b></p>
+                        </td>
+                        <td>
+                            <p class="task_desc_0 p-0">¿En cual derivación?: <b>{{Electro?.cual_deriv}}</b></p>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                            <p class="task_desc_0 p-0">Observaciones: <b>{{Electro?.observaciones}}</b></p>
+                        </td>
+                        <td>
+                            <p class="task_desc_0 p-0">Fecha: <b>{{Electro?.fecha}}</b></p>
+                        </td>
+                      </tr>
+                    </table>
+                  </div>
+                </div>
+              </div>
+              <div class="modal-footer">
+                <button class="btn btn-secondary" type="button" (click)="close()">Cerrar</button>
+                <button class="btn btn-primary" type="button" (click)="imprimir()" >Imprimir</button>
+            </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>

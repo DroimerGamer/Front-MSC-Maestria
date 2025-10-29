@@ -1,0 +1,42 @@
+<div class="modal-content">
+    <div class="modal-header">
+        <h5 class="modal-title">Predicción de riesgo</h5>
+        <button class="btn-close" type="button" (click)="close()"></button>
+    </div>
+    <div class="modal-body" id="imprimir">
+        <div class="row">
+            <div class="col-md-12">
+                <table>
+                    <div *ngIf="objetoJson">
+                    <tr>
+                        <td>Riesgo por ECG:</td>
+                        <td style="color:red;">{{ objetoJson.riskecg | number:'1.2-2'}}    <span [ngStyle]="{'color': objetoJson.riskecg < 40 ? 'green' : (objetoJson.riskecg < 60 ? '#FFD700' : 'red')}">
+                            {{ objetoJson.riskecg < 40 ? 'Riesgo Bajo' : (objetoJson.riskecg < 60 ? 'Riesgo Medio' : 'Riesgo Alto') }}
+                          </span></td>
+                    </tr>
+                    <tr>
+                        <td>Riesgo por Modelo general:</td>
+                        <td style="color:red;">{{ objetoJson.diagnostico | number:'1.2-2' }}  <span [ngStyle]="{'color': objetoJson.diagnostico < 40 ? 'green' : (objetoJson.diagnostico < 60 ? '#FFD700' : 'red')}">
+                            {{ objetoJson.diagnostico < 40 ? 'Riesgo Bajo' : (objetoJson.diagnostico < 60 ? 'Riesgo Medio' : 'Riesgo Alto') }}
+                          </span></td>
+                    </tr>
+                </div>
+                </table>
+            </div>
+        </div>
+<div class="row">
+    <div class="col-md-12">
+        <app-result></app-result>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <app-grafico-resultado></app-grafico-resultado>
+    </div>
+</div>
+</div>
+<div class="modal-footer">
+    <button class="btn btn-secondary" type="button" (click)="close()">Cerrar</button>
+    <button class="btn btn-primary" (click)="imprimir()" >Imprimir</button>
+</div>
+</div>

@@ -1,0 +1,53 @@
+<div class="card">
+    <div class="card-header">
+        <h5>Síntomas</h5>
+    </div>
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr class="border-bottom-primary">
+                    <th scope="col">id</th>
+                    <th scope="col">Fatiga</th>
+                    <th scope="col">Palpitaciones</th>
+                    <th scope="col">Disnea</th>
+                    <th scope="col">Opciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <ng-container *ngIf="sintomas.length > 0; else noSintomas">
+                    <tr *ngFor="let sin of sintomas">
+                        <td>{{ sin.id }}</td>
+                        <td>{{ sin.fatiga ? 'Sí' : 'No' }}</td>
+                        <td>{{ sin.palpitaciones ? 'Sí' : 'No' }}</td>
+                        <td>{{ sin.disnea ? 'Sí' : 'No' }}</td>
+                        <td>
+                            <button class="btn btn-primary me-2" (click)="getDetalleModal(sin.id)" aria-label="Ver detalle">
+                                <i class="fa fa-eye"></i>
+                            </button>
+                            <button class="btn btn-success me-2" (click)="edit(sin.id)" aria-label="Editar">
+                                <i class="fa fa-pencil-square-o"></i>
+                            </button>
+                            <button class="btn btn-danger me-2" (click)="delete(sin.id)" aria-label="Eliminar">
+                                <i class="fa fa-times-circle"></i>
+                            </button>
+                        </td>
+                    </tr>
+                </ng-container>
+                <ng-template #noSintomas>
+                    <tr>
+                        <td colspan="5" style="text-align: center">No hay síntomas asociados</td>
+                    </tr>
+                </ng-template>
+            </tbody>
+        </table>
+    </div>
+    <div class="row mt-5">
+        <div class="col-md-4">
+            <div *ngIf="sintomas.length == 0">
+                <button class="btn btn-primary" type="button" (click)="modalSintomas()">Agregar síntomas</button>
+            </div>
+        </div>
+        <div class="col-md-4"></div>
+        <div class="col-md-4"></div>
+    </div>
+</div>

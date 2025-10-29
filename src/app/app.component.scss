@@ -1,0 +1,11 @@
+$color_input : cornflowerblue;
+$color_input_hover : rgb(237, 200, 100);
+
+input[type='text'], input[type='date'], .select2, input[type='checkbox'],input[type='number'], select, option {
+    border-color: $color_input;
+}
+
+input[type='text']:hover,input[type='number']:hover, input[type='checkbox']:hover, select:hover{
+    border-color: $color_input_hover;
+}
+

@@ -1,0 +1,74 @@
+<div class="card">
+    <div class="card-header pb-0">
+        <h5>Pacientes </h5>
+    </div>
+    <div class="card-body">
+        <ul class="nav nav-tabs" ngbNav #nav3="ngbNav" [activeId]="1" class="nav-tabs">
+            <li class="nav-item" [ngbNavItem]="1">
+                <a class="nav-link" ngbNavLink><i class="fa fa-child"></i> Perfil</a>
+                <ng-template ngbNavContent>
+                    <p class="mb-0 m-t-30">
+                        <app-exp-perfil></app-exp-perfil>
+                    </p>
+                </ng-template>
+            </li>
+            <li class="nav-item" [ngbNavItem]="2">
+                <a class="nav-link" ngbNavLink><i class="icofont icofont-pulse"></i> Predicciones</a>
+            <ng-template ngbNavContent>
+                    <p class="mb-0 m-t-30">
+                      <app-predicciones></app-predicciones>
+                    </p>
+                </ng-template>
+            </li>
+            <li class="nav-item" [ngbNavItem]="3">
+                <a class="nav-link" ngbNavLink><i class="icon-pulse"></i> Electrocardiograma</a>
+                <ng-template ngbNavContent>
+                    <p class="mb-0 m-t-30">
+                        <app-electro></app-electro>
+                    </p>
+                </ng-template>
+            </li>
+            <li class="nav-item" [ngbNavItem]="4">
+                <a class="nav-link" ngbNavLink><i class="icofont icofont-dna-alt-1"></i> Diagnósticos</a>
+                <ng-template ngbNavContent>
+                    <p class="mb-0 m-t-30">
+                        <app-datos-geneticos></app-datos-geneticos>
+                    </p>
+                </ng-template>
+            </li>
+            <li class="nav-item" [ngbNavItem]="5">
+                <a class="nav-link" ngbNavLink><i class="fa fa-check-square-o"></i> Síntomas</a>
+                <ng-template ngbNavContent>
+                    <p class="mb-0 m-t-30">
+                        <app-sintomas></app-sintomas>
+                    </p>
+                </ng-template>
+            </li>
+            <li class="nav-item" [ngbNavItem]="6">
+                <a class="nav-link" ngbNavLink><i class="icon-desktop"></i> Holter</a>
+                <ng-template ngbNavContent>
+                    <p class="mb-0 m-t-30">
+                        <app-holter></app-holter>
+                    </p>
+                </ng-template>
+            </li>
+            <li class="nav-item" [ngbNavItem]="7">
+                <a class="nav-link" ngbNavLink><i class="icofont icofont-drug"></i> Medicamentos</a>
+                <ng-template ngbNavContent>
+                    <p class="mb-0 m-t-30">
+                        <app-medicamentos></app-medicamentos>
+                    </p>
+                </ng-template>
+            </li>
+            <li class="nav-item" [ngbNavItem]="8">
+                <a class="nav-link" ngbNavLink><i class="icofont icofont-contacts"></i>Procedimientos</a>
+                <ng-template ngbNavContent>
+                    <p class="mb-0 m-t-30">
+                        <app-procedimientos></app-procedimientos>
+                    </p>
+                </ng-template>
+            </li>
+        </ul>
+        <div [ngbNavOutlet]="nav3" class="mt-4"></div>
+    </div>
+</div>

@@ -1,0 +1,46 @@
+<div class="card">
+    <div class="card-header">
+        <h5>Procedimientos</h5>
+    </div>
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr class="border-bottom-primary">
+                    <th scope="col">id</th>
+                    <th scope="col">Tipo de arrimia</th>
+                    <th scope="col">Opciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let proc of procedimientos">
+                    <td>{{proc.id}}</td>
+                    <td>{{getTipoArrimia(proc.tipos_arrimia)}}</td>
+                    <td>
+                        <!-- Aquí aseguramos que cada botón tiene una acción específica -->
+                        <button class="btn btn-primary btn-sm me-2" (click)="ver(proc.id)">
+                            <i class="fa fa-eye"></i>
+                        </button>
+                        <button class="btn btn-success me-2" (click)="editar(proc.id)" aria-label="Editar">
+                            <i class="fa fa-pencil-square-o"></i>
+                        </button>
+                        <button class="btn btn-danger btn-sm me-2" (click)="eliminar(proc.id)">
+                            <i class="fa fa-times-circle"></i>
+                        </button>
+                    </td>
+                </tr>
+                <tr *ngIf="procedimientos.length == 0 ">            
+                <td colspan="4" style="text-align: center">No hay datos de procedimientos asociados</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="row mt-5">
+        <div class="col-md-4">
+            <div>
+                <button class="btn btn-primary" type="button" (click)="agregar()">Agregar procedimientos</button>
+            </div>
+        </div>
+        <div class="col-md-4"></div>
+        <div class="col-md-4"></div>
+    </div>
+</div>

@@ -1,0 +1,24 @@
+<div class="card o-hidden">
+    <div class="chart-widget-top">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-5">
+                    <h6 class="f-w-600 {{item.color}}">{{item.name}}</h6><span class="num">
+                        <span class="counter">{{item.percentage}}</span>%
+                        <i class="icon-angle-up f-12 ms-1"></i>
+                    </span>
+                </div>
+                <div class="col-7 text-end">
+                    <h4 class="num total-value"><span class="counter">{{item.price1}}</span></h4>
+                </div>
+            </div>
+        </div>
+        <div>
+            <div id="chart-widget1">
+                <apx-chart [series]="item.series" [chart]="item.chart" [grid]="item.grid" [tooltip]="item.tooltip"
+                    [dataLabels]="item.dataLabels" [stroke]="item.stroke" [fill]="item.fill"
+                    [colors]="item.colors" [xaxis]="item.xaxis" [yaxis]="item.yaxis" ></apx-chart>
+            </div>
+        </div>
+    </div>
+</div>

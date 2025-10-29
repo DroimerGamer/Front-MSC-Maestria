@@ -1,0 +1,19 @@
+<div class="card">
+    <div class="card-header pb-0">
+        <h5>Fc </h5>
+    </div>
+    <div class="card-body">
+        <canvas
+        baseChart
+        class="chart"
+        [data]="bubbleChartData"
+        [options]="bubbleChartOptions"
+        [legend]="true"
+        [type]="bubbleChartType">
+      </canvas>
+      
+      <button mat-button mat-raised-button color="primary" (click)="randomize()">
+        Update
+      </button>
+    </div>
+</div>

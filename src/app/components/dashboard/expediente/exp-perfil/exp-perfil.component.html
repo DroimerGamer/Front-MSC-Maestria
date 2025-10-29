@@ -1,0 +1,36 @@
+<div class="container-fluid">
+    <div class="user-profile">
+        <div class="row">
+            <div class="col-sm-12">
+<div class="card profile-header bg-size" [style.background-image]="'url( '+ 'assets/images/user-profile/fondo.jpg' +' )'">
+    <img class="img-fluid bg-img-cover">
+    <div class="profile-img-wrrap bg-size" [style.background-image]="'url( '+ 'assets/images/user-profile/bg-profile.jpg' +' )'">
+        <img class="img-fluid bg-img-cover" src="assets/images/user-profile/bg-profile.jpg" alt="no image" style="display: none;">
+    </div>
+    <div class="userpro-box">
+        <div class="img-wrraper">
+            <div class="avatar">
+                <img class="img-fluid" alt="" src="{{Paciente?.sexo==='M'?'assets/images/user/girl.png':'assets/images/user/boy.png'}}" >     
+            </div>
+            <a class="icon-wrapper" (click)="perfilModal()">
+                <i class="icofont icofont-pencil-alt-5"></i>
+            </a>
+        </div>
+        <div class="user-designation">
+            <div class="title">
+                <a target="_blank" href="">
+                    <h4>{{Paciente?.nombre}} {{Paciente?.apellidos}}</h4>
+                </a>
+            </div>
+            <div class="social-media">
+                <ul>
+                    <li>Fecha de nacimiento: {{this.Paciente?.fecha_nac}}</li>
+                    <li>Sexo: {{Paciente?.sexo=='M'?'Mujer':'Hombre'}} </li>
+                    <li>Peso: {{Paciente?.peso}} </li>
+                    <li>Talla: {{Paciente?.talla}} </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+</div>

@@ -1,0 +1,37 @@
+<div class="card">
+    <div class="card-header">
+        <h5>Electrocardiograma</h5>
+    </div>
+<div class="table-responsive">
+    <table class="table">
+        <thead>
+            <tr class="border-bottom-primary">
+                <th scope="col">Id</th>
+                <th scope="col">Fecha</th>
+                <th scope="col">Opciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let elec of electroc ">
+                    <td>{{elec.id}}</td>
+                    <td>{{elec.fecha}}</td>
+                    <td><button class="btn btn-primary me-2" (click)="getDetalleModal(elec.id)"><i class="fa fa-eye"></i></button>
+                        <button class="btn btn-success me-2" (click)="getImgs(elec.id)"><i class="fa fa-file-pdf-o"></i></button>
+                        <button class="btn btn-danger me-2" (click)="delete(elec.id)"><i class="fa fa-times-circle"></i></button>
+                        <button class="btn btn-warning me-2" (click)="editar(elec.id)"><i class="fa fa-pencil-square-o"></i></button>
+                    </td>
+            </tr>
+            <tr *ngIf="electroc.length == 0 ">            
+                    <td colspan="4" style="text-align: center">No hay electrocardiogramas asociados</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div class="row mt-5">
+    <div class="col-md-4">
+        <button class="btn btn-primary" type="button" (click)="modalelectro()">Agregar electrocardiograma</button>
+    </div> 
+    <div class="col-md-4"></div>
+    <div class="col-md-4"></div>
+</div>
+</div>

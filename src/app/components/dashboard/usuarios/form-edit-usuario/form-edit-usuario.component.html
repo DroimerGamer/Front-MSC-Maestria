@@ -1,0 +1,54 @@
+<div class="modal-content">
+    <form  [formGroup]="FormUsuario" (ngSubmit)="submitApplication(FormUsuario.value)" novalidate [ngClass]="{'was-validated': validate}">
+    <div class="modal-header">
+        <h5 class="modal-title">Datos de usuario</h5>
+        <button class="btn-close" type="button" (click)="cerrar()" ></button>
+    </div>
+    <div class="modal-body">
+        <div class="row">
+            <div class="col-md-4">
+                <div class="mb-3">
+                  <label class="col-form-label" for="nombre">Nombre:</label>
+                  <input id="fc" class="form-control" type="text" formControlName="first_name" required="" min="1" >
+                  <input type="hidden" formArrayName="id">
+                  <div class="invalid-feedback">Por favor, ingrese el nombre.</div>
+              </div>
+              </div>
+              <div class="col-md-4">
+                <div class="mb-3">
+                  <label class="col-form-label" for="nombre">Apellidos:</label>
+                  <input id="apellidos" class="form-control" type="text" formControlName="last_name" required="" min="1" >
+                  <div class="invalid-feedback">Por favor, ingrese el nombre.</div>
+              </div>
+              </div>
+              <div class="col-md-4">
+                <div class="mb-3">
+                  <label class="col-form-label" for="username">Username:</label>
+                  <input id="username" class="form-control" type="text" formControlName="username" required="" min="1" >
+                  <div class="invalid-feedback">Por favor, ingrese el nombre de usuario.</div>
+              </div>
+              </div>
+              <div class="col-md-4">
+                <div class="mb-3">
+                  <label class="col-form-label" for="nombre">Email:</label>
+                  <input id="email" class="form-control" type="mail" formControlName="email" required="" min="1" >
+                  <div class="invalid-feedback">Por favor, ingrese el nombre.</div>
+              </div>
+              </div>
+              <div class="col-md-4">
+                <div class="mb-3">
+                  <label class="col-form-label" for="nombre">Tipo:</label>
+                  <select class="form-control" formControlName="tipo"  name="tipo" id="tipo">
+                    <option value="doctor">Doctor</option>
+                    <option value="administrador">Administrador</option>
+                  </select>
+              </div>
+              </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button class="btn btn-secondary" type="button" (click)="cerrar()" >Cerrar</button>
+        <button class="btn btn-primary" type="submit">Enviar</button>
+    </div>
+  </form>
+</div>

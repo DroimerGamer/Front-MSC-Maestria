@@ -1,0 +1,21 @@
+<div class="modal-content" id="miModal" #miModal>
+    <div class="modal-header">
+      <h5 class="modal-title">Datos genéticos</h5>
+      <button class="btn-close" type="button" (click)="cerrar()"></button>
+    </div>
+    <div class="modal-body">
+      <p>Riesgo por ECG: {{ prediccion.riskecg | number:'1.2-2' }} <span [ngStyle]="{'color': prediccion.riskecg < 40 ? 'green' : (prediccion.riskecg < 60 ? '#FFD700' : 'red')}">
+        {{ prediccion.riskecg < 40 ? 'Riesgo Bajo' : (prediccion.riskecg < 60 ? 'Riesgo Medio' : 'Riesgo Alto') }}
+      </span></p>
+      
+      <p>Riesgo modelo general: {{ prediccion.diagnostico | number:'1.2-2' }} <span [ngStyle]="{'color': prediccion.diagnostico < 40 ? 'green' : (prediccion.diagnostico < 60 ? '#FFD700' : 'red')}">
+        {{ prediccion.diagnostico < 40 ? 'Riesgo Bajo' : (prediccion.diagnostico < 60 ? 'Riesgo Medio' : 'Riesgo Alto') }}
+      </span></p>
+      <app-grafico-arbol></app-grafico-arbol>
+      <app-grafico-dispersion></app-grafico-dispersion>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" type="button" (click)="cerrar()">Cerrar</button>
+      <button class="btn btn-primary" type="submit" (click)="imprimirModal()">Imprimir</button>
+    </div>
+  </div>

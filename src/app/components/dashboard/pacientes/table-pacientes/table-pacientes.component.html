@@ -1,0 +1,61 @@
+
+<form>
+	<div class="mb-3 row">
+		<label for="table-complete-search" class="col-xs-3 col-sm-auto col-form-label">Buscar paciente:</label>
+		<div class="col-xs-3 col-sm-auto">
+			<input
+				id="table-complete-search"
+				type="text"
+				class="form-control"
+				name="searchTerm"
+				[(ngModel)]="servicepacientes.searchTerm"
+			/>
+		</div>
+		@if (servicepacientes.loading$ | async) {
+			<span class="col col-form-label">Cargando...</span>
+		}
+	</div>
+
+	<table class="table table-striped">
+		<thead>
+			<tr>
+				<th scope="col">#</th>
+				<th scope="col" sortable="nombre" (sort)="onSort($event)">Nombre</th>
+				<th scope="col" sortable="nombre" (sort)="onSort($event)">apellidos</th>
+				<th scope="col">Action</th>
+			</tr>
+		</thead>
+		<tbody>
+			@for (paciente of paciente$ | async; track paciente.id) {
+				<tr>
+					<th scope="row">{{ paciente.id }}</th>
+					<td>
+						<ngb-highlight [result]="paciente.nombre" [term]="servicepacientes.searchTerm" />
+					</td>
+					<td><ngb-highlight [result]="paciente.apellidos" [term]="servicepacientes.searchTerm" /></td>
+					<td>
+                        <ul class="action">
+						  <li class="edit"><a [routerLink] = "['/pages/expediente']" [queryParams]="{id: paciente.id}"> <i class="fa fa-folder-open"></i></a></li>
+                          <li class="delete"><a (click)="eliminar(paciente.id, paciente.nombre)"><i class="icon-trash"></i></a></li>
+                        </ul>
+                      </td>
+				</tr>
+			} @empty {
+				<tr>
+					<td colspan="4" style="text-align: center">Paciente no encontrado</td>
+				</tr>
+			}
+		</tbody>
+	</table>
+
+	<div class="d-flex justify-content-between p-2">
+		<ngb-pagination [collectionSize]="(totals$ | async)!" [(page)]="servicepacientes.page" [pageSize]="servicepacientes.pageSize">
+		</ngb-pagination>
+
+		<select class="form-select" style="width: auto" name="pageSize" [(ngModel)]="servicepacientes.pageSize">
+			<option [ngValue]="2">2 elementos por página</option>
+			<option [ngValue]="5">5 elementos por página</option>
+			<option [ngValue]="10">10 elementos por página</option>
+		</select>
+	</div>
+</form>

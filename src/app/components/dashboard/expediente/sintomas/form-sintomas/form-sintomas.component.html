@@ -1,0 +1,137 @@
+<div class="modal-content">
+  <form [formGroup]="formSintomas" (submit)="submitApplication(this.formSintomas.value)">
+      <div class="modal-header">
+          <h5 class="modal-title">Síntomas</h5>
+          <button class="btn-close" type="button" (click)="cerrar()"></button>
+      </div>
+      <div class="modal-body">
+          <div class="row">
+              <div class="col-md-4">
+                  <div class="mb-3">
+                      <input class="form-check-input" type="checkbox" id="fatiga" formControlName="fatiga">
+                      <label class="form-check-label" for="fatiga">
+                          Fatiga
+                      </label>
+                      <input type="hidden" id="id" formControlName="id">
+                  </div>
+              </div>
+              <div class="col-md-4">
+                  <div class="mb-3">
+                      <input class="form-check-input" type="checkbox" id="palpitaciones" formControlName="palpitaciones">
+                      <label class="form-check-label" for="palpitaciones">
+                          Palpitaciones
+                      </label>
+                  </div>
+              </div>
+              <div class="col-md-4">
+                  <div class="mb-3">
+                      <input class="form-check-input" type="checkbox" id="dolor_prec" formControlName="dolor_prec">
+                      <label class="form-check-label" for="dolor_prec">
+                          Dolor precordial
+                      </label>
+                  </div>
+              </div>
+              <div class="col-md-4">
+                  <div class="mb-3">
+                      <input class="form-check-input" type="checkbox" id="dolor_abd" formControlName="dolor_abd">
+                      <label class="form-check-label" for="dolor_abd">
+                          Dolor abdominal
+                      </label>
+                  </div>
+              </div>
+              <div class="col-md-4">
+                  <div class="mb-3">
+                      <input class="form-check-input" type="checkbox" id="disnea" formControlName="disnea">
+                      <label class="form-check-label" for="disnea">
+                          Disnea
+                      </label>
+                  </div>
+              </div>
+              <div class="col-md-4">
+                  <div class="mb-3">
+                      <input class="form-check-input" type="checkbox" id="taquipnea" formControlName="taquipnea">
+                      <label class="form-check-label" for="taquipnea">
+                          Taquipnea
+                      </label>
+                  </div>
+              </div>
+              <div class="col-md-4">
+                  <div class="mb-3">
+                      <input class="form-check-input" type="checkbox" id="diaforesis" formControlName="diaforesis">
+                      <label class="form-check-label" for="diaforesis">
+                          Diaforesis
+                      </label>
+                  </div>
+              </div>
+              <div class="col-md-4">
+                  <div class="mb-3">
+                      <input class="form-check-input" type="checkbox" id="pletora" formControlName="pletora">
+                      <label class="form-check-label" for="pletora">
+                          Pletora
+                      </label>
+                  </div>
+              </div>
+              <div class="col-md-4">
+                  <div class="mb-3">
+                      <input class="form-check-input" type="checkbox" id="cianosis" formControlName="cianosis">
+                      <label class="form-check-label" for="cianosis">
+                          Cianosis
+                      </label>
+                  </div>
+              </div>
+              <div class="col-md-4">
+                  <div class="mb-3">
+                      <input class="form-check-input" type="checkbox" id="nauseas" formControlName="nauseas">
+                      <label class="form-check-label" for="nauseas">
+                          Náuseas
+                      </label>
+                  </div>
+              </div>
+              <div class="col-md-4">
+                  <div class="mb-3">
+                      <input class="form-check-input" type="checkbox" id="palidez" formControlName="palidez">
+                      <label class="form-check-label" for="palidez">
+                          Palidez
+                      </label>
+                  </div>
+              </div>
+              <div class="col-md-4">
+                  <div class="mb-3">
+                      <input class="form-check-input" type="checkbox" id="parada_subita" formControlName="parada_subita">
+                      <label class="form-check-label" for="parada_subita">
+                          Parada súbita
+                      </label>
+                  </div>
+              </div>
+              <div class="col-md-4">
+                  <div class="mb-3">
+                      <input class="form-check-input" type="checkbox" id="bradicardia" formControlName="bradicardia">
+                      <label class="form-check-label" for="bradicardia">
+                          Bradicardia
+                      </label>
+                  </div>
+              </div>
+              <div class="col-md-4">
+                  <div class="mb-3">
+                      <input class="form-check-input" type="checkbox" id="choque_cardiog" formControlName="choque_cardiog">
+                      <label class="form-check-label" for="choque_cardiog">
+                          Choque cardiogénico
+                      </label>
+                  </div>
+              </div>
+              <div class="col-md-4">
+                  <div class="mb-3">
+                      <input class="form-check-input" type="checkbox" id="otros" formControlName="otros">
+                      <label class="form-check-label" for="otros">
+                          Otros
+                      </label>
+                  </div>
+              </div>
+          </div>
+      </div>
+      <div class="modal-footer">
+          <button class="btn btn-secondary" type="button" (click)="cerrar()">Cerrar</button>
+          <button class="btn btn-primary" type="submit">Enviar</button>
+      </div>
+  </form>
+</div>

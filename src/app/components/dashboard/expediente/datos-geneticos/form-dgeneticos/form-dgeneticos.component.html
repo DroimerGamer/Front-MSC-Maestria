@@ -1,0 +1,446 @@
+<div class="modal-content">
+    <form [formGroup]="formDatosGeneticos" (submit)="submitApplication(this.formDatosGeneticos.value)"  novalidate [ngClass]="{'was-validated': validate}">
+    <div class="modal-header">
+        <h5 class="modal-title">Diagnóstico</h5>
+        <button class="btn-close" type="button" (click)="cerrar()"></button>
+    </div>
+    <div class="modal-body">
+      <div class="row">
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label class="col-form-label" for="sx_andersen_tawil">SX Andersen Tawil</label>
+            <select class="form-control" formControlName="sx_andersen_tawil" >
+              <option value="0">No</option>
+              <option value="1">Sí</option>
+            </select>
+            <input type="hidden" name="id" formControlName="id">
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label class="col-form-label" for="sx_timothy">SX Timothy</label>
+            <select class="form-control" formControlName="sx_timothy" >
+              <option value="0">No</option>
+              <option value="1">Sí</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label class="col-form-label" for="qtl_tip">QTL Tip</label>
+            <select class="form-control" formControlName="qtl_tip" >
+              <option value="1">Tipo 1</option>
+              <option value="2">Tipo 2</option>
+              <option value="3">Tipo 3</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label class="col-form-label" for="diagnostico">Diagnóstico</label>
+            <select class="form-control" required  formControlName="diagnostico" >
+              <option value="0">Miocardiopatía Dilatada</option>
+              <option value="1">Miocardiopatía Hipertrófica</option>
+              <option value="2">Miocardiopatía Restrictiva</option>
+              <option value="3">Miocardiopatía No Compacatada</option>
+              <option value="4">Miocardiopatía Arritmogénica</option>
+              <option value="5">Síndrome de QT Largo</option>
+              <option value="6">Síndrome de QT Corto</option>
+              <option value="7">Síndrome de Brugada</option>
+              <option value="8">Síndrome de Repolarización Precoz</option>
+              <option value="9">Sin Diagnóstico</option>
+              <option value="10">HF MS</option>
+              <option value="11">Taquicardia Ventricular Polimórfica Catecolaminérgica</option>
+            </select>
+            <div class="invalid-feedback" *ngIf="formDatosGeneticos.get('diagnostico')?.hasError('required') && formDatosGeneticos.get('diagnostico')?.touched">
+              Por favor, seleccione el diagnóstico
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label class="col-form-label" for="tipo_enf">Tipo de Enfermedad</label>
+            <select class="form-control" formControlName="tipo_enf" >
+              <option value="0">Estructural</option>
+              <option value="1">Eléctrica</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label class="col-form-label" for="diag_conf">Diagnóstico Confirmado</label>
+            <select class="form-control" formControlName="diag_conf" >
+              <option value="0">No</option>
+              <option value="1">Sí</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label class="col-form-label" for="conf_diag_ecg">Confirmación Diagnóstico ECG</label>
+            <select class="form-control" formControlName="conf_diag_ecg" >
+              <option value="0">No</option>
+              <option value="1">Sí</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label class="col-form-label" for="criterio_schwartz">Criterio Schwartz</label>
+            <select class="form-control" formControlName="criterio_schwartz" >
+              <option value="0">No</option>
+              <option value="1">Sí</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label class="col-form-label" for="por_biopsia">Por Biopsia</label>
+            <select class="form-control" formControlName="por_biopsia" >
+              <option value="0">No</option>
+              <option value="1">Sí</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label class="col-form-label" for="por_patologia">Por Patología</label>
+            <select class="form-control" formControlName="por_patologia" >
+              <option value="0">No</option>
+              <option value="1">Sí</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label class="col-form-label" for="por_hist_familiar">Por historial familiar</label>
+            <select class="form-control" formControlName="por_hist_familiar" >
+              <option value="0">No</option>
+              <option value="1">Sí</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label class="col-form-label" for="por_mut_gen">Por mutación genética</label>
+            <select class="form-control" formControlName="por_mut_gen" >
+              <option value="0">No</option>
+              <option value="1">Sí</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label class="col-form-label" for="sobr_fenotipica">Sobreposición fenotipica</label>
+            <select class="form-control" formControlName="sobr_fenotipica" >
+              <option value="0">No</option>
+              <option value="1">Sí</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label class="col-form-label" for="clase_fun_inic">Clase funcional inicial</label>
+            <select class="form-control" formControlName="clase_fun_inic" >
+              <option value="1">Clase 1</option>
+              <option value="2">Clase 2</option>
+              <option value="3">Clase 3</option>
+              <option value="4">Clase 4</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label class="col-form-label" for="clase_fun_act">Clase funcional actual</label>
+            <select class="form-control" formControlName="clase_fun_act" >
+              <option value="1">Clase 1</option>
+              <option value="2">Clase 2</option>
+              <option value="3">Clase 3</option>
+              <option value="4">Clase 4</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label class="col-form-label" for="trat_act">Tratamiento actual</label>
+            <select class="form-control" formControlName="trat_act" >
+              <option value="0">Ninguno</option>
+              <option value="1">Furosemide, espironolactona, captopril y digoxin</option>
+              <option value="2">Propanolol</option>
+              <option value="3">Propafenona</option>
+              <option value="4">Furosemide, espironolactona, propanolol</option>
+              <option value="5">Furosemide, espironolactona, captopril y digoxin, carvedilol, l-carnitina, acido acetil salicilico</option>
+              <option value="6">Furosemide, espironolactona, captopril, propanolol</option>
+              <option value="7">Propanolol, captopril</option>
+              <option value="8">Propanolol, verapamilo</option>
+              <option value="9">Captopril y ASA</option>
+              <option value="10">Digoxina, verapamilo</option>
+              <option value="11">Metoprolol</option>
+              <option value="12">Metoprolol, propafenona</option>
+              <option value="13">Atenolol</option>
+              <option value="14">Furosemide, espironolactona, captopril y digoxin, carvedilol</option>
+              <option value="15">DOBUTAMINA, FUROSEMIDE Y ESPIRONOLACTONA</option>
+              <option value="16">Furosemide, espironolactona, captopril y carvedilol</option>
+              <option value="17">CARVEDILOL, CAPTOPRIL, ASA, DIGOXINA</option>
+              <option value="18">FUROSEMIDE, ESPIRONOLACTONA, DIGOXINA Y PROPANOLOL</option>
+              <option value="19">FUROSEMIDE, PROPANOLOL, ESPIRONOLACTONA, PROPAFENONA, SILDENAFIL</option>
+              <option value="20">ASA Y PROPANOLOL</option>
+              <option value="21">FUROSEMIDE, ESPIRONOLACTONA, LISINOPRIL, LISOPROLOL Y DIGOXINA</option>
+              <option value="22">FUROSEMIDE, PROPANOLOL, ESPIRONOLACTONA, CAPTOPRIL, ASA, DIGOXINA</option>
+              <option value="23">FUROSEMIDE, ESPIRONOLACTONA, CAPTOPRIL</option>
+              <option value="24">ESPIRONOLACTONA, FUROSEMIDE, CARVEDILOL, ASA, ENALAPRIL Y DIGOXINA</option>
+              <option value="25">FUROSEMIDE, ESPIRONOLACTONA, L-CANIINA, DIGOXINA, ASA</option>
+              <option value="26">CAPTOPRIL, ESPIRONOLACTONA, FUROSEMIDE, CARDISPAM, DIGOXINA</option>
+              <option value="27">FUROSERMIDE, ESPIRONOLACTONA, CAPTOPRIL, L-CARNITINA, ASA</option>
+              <option value="28">FUROSEMIDE, ESPIRONOLACTONA, ENALAPRIL, L-CARNITINA,CARVEDILOL Y ASA</option>
+              <option value="29">METOPROLOL, AMIODARONA</option>
+              <option value="30">FUROSEMIDE</option>
+              <option value="31">FUROSEMIDE, DIGOXINA</option>
+              <option value="32">FUROSEMIDE, CLOPIDOGREL, ESPIRONOLACTONA, DIGOXINA</option>
+              <option value="33">FUROSEMIDE, ESPIRONOLACONA</option>
+              <option value="34">FUROSEMIDE, ESPIRONOLACTONA, PROPAFENONA, ASA, PROPANOLOL</option>
+              <option value="35">FUROSEMIDE, CAPTOPRIL, ESPIRONOLACTONA, DOBUTAMINA, PROPANOLOL</option>
+              <option value="36">FUROSEMIDE, ESPIRONOLACTONA, CAPTOPRIL, SILDENAFIL</option>
+              <option value="37">FUROSEMIDE, PROPANOLOL</option>
+              <option value="38">METROPROLOL, IRBESARTAN, DIMOCLAN</option>
+              <option value="39">Furosemide, espironolactona, captopril, digoxina, propanolol, propafenona</option>
+              <option value="40">Carvedilol, Valsartan, Digoxina, Espironolactona.</option>
+              <option value="41">Digoxina, carvedilol</option>
+              <option value="42">Furosemide, espironolactona y carvedilol</option>
+              <option value="43">Propranolol, enalapril, asa.</option>
+              <option value="44">DAI</option>
+              <option value="45">Nadolol</option>
+              <option value="46">Marcapasos difinitivo y propanolol</option>
+              <option value="47">Bisoprolol</option>
+              <option value="48">Flecainida</option>
+              <option value="49">ATENOLOL, AMIODARONA</option>
+              <option value="50">Dobutamina en infusion</option>
+              <option value="51">DAI mas propranolol</option>
+              <option value="52">Verapamilo</option>
+              <option value="53">Amiodarona</option>
+              <option value="54">ASA</option>
+              <option value="55">DAI mas amiodarona</option>
+              <option value="56">Metroprolol, clonazepan</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label class="col-form-label" for="trat_al_dx">Tratamiento al dx</label>
+            <select class="form-control" formControlName="trat_al_dx" >
+              <option value="0">Ninguno</option>
+              <option value="1">Furosemide, espironolactona, captopril y digoxin</option>
+              <option value="2">Propanolol</option>
+              <option value="3">Propafenona</option>
+              <option value="4">Furosemide, espironolactona, propanolol</option>
+              <option value="5">Furosemide, espironolactona, captopril y digoxin, carvedilol, l-carnitina, acido acetil salicilico</option>
+              <option value="6">Furosemide, espironolactona, captopril, propanolol</option>
+              <option value="7">Propanolol, captopril</option>
+              <option value="8">Propanolol, verapamilo</option>
+              <option value="9">Captopril y ASA</option>
+              <option value="10">Digoxina, verapamilo</option>
+              <option value="11">Metoprolol</option>
+              <option value="12">Metoprolol, propafenona</option>
+              <option value="13">Atenolol</option>
+              <option value="14">Furosemide, espironolactona, captopril y digoxin, carvedilol</option>
+              <option value="15">DOBUTAMINA, FUROSEMIDE Y ESPIRONOLACTONA</option>
+              <option value="16">Furosemide, espironolactona, captopril y carvedilol</option>
+              <option value="17">CARVEDILOL, CAPTOPRIL, ASA, DIGOXINA</option>
+              <option value="18">FUROSEMIDE, ESPIRONOLACTONA, DIGOXINA Y PROPANOLOL</option>
+              <option value="19">FUROSEMIDE, PROPANOLOL, ESPIRONOLACTONA, PROPAFENONA, SILDENAFIL</option>
+              <option value="20">ASA Y PROPANOLOL</option>
+              <option value="21">FUROSEMIDE, ESPIRONOLACTONA, LISINOPRIL, LISOPROLOL Y DIGOXINA</option>
+              <option value="22">FUROSEMIDE, PROPANOLOL, ESPIRONOLACTONA, CAPTOPRIL, ASA, DIGOXINA</option>
+              <option value="23">FUROSEMIDE, ESPIRONOLACTONA, CAPTOPRIL</option>
+              <option value="24">ESPIRONOLACTONA, FUROSEMIDE, CARVEDILOL, ASA, ENALAPRIL Y DIGOXINA</option>
+              <option value="25">FUROSEMIDE, ESPIRONOLACTONA, L-CANIINA, DIGOXINA, ASA</option>
+              <option value="26">CAPTOPRIL, ESPIRONOLACTONA, FUROSEMIDE, CARDISPAM, DIGOXINA</option>
+              <option value="27">FUROSERMIDE, ESPIRONOLACTONA, CAPTOPRIL, L-CARNITINA, ASA</option>
+              <option value="28">FUROSEMIDE, ESPIRONOLACTONA, ENALAPRIL, L-CARNITINA,CARVEDILOL Y ASA</option>
+              <option value="29">METOPROLOL, AMIODARONA</option>
+              <option value="30">FUROSEMIDE</option>
+              <option value="31">FUROSEMIDE, DIGOXINA</option>
+              <option value="32">FUROSEMIDE, CLOPIDOGREL, ESPIRONOLACTONA, DIGOXINA</option>
+              <option value="33">FUROSEMIDE, ESPIRONOLACONA</option>
+              <option value="34">FUROSEMIDE, ESPIRONOLACTONA, PROPAFENONA, ASA, PROPANOLOL</option>
+              <option value="35">FUROSEMIDE, CAPTOPRIL, ESPIRONOLACTONA, DOBUTAMINA, PROPANOLOL</option>
+              <option value="36">FUROSEMIDE, ESPIRONOLACTONA, CAPTOPRIL, SILDENAFIL</option>
+              <option value="37">FUROSEMIDE, PROPANOLOL</option>
+              <option value="38">METROPROLOL, IRBESARTAN, DIMOCLAN</option>
+              <option value="39">Furosemide, espironolactona, captopril, digoxina, propanolol, propafenona</option>
+              <option value="40">Carvedilol, Valsartan, Digoxina, Espironolactona.</option>
+              <option value="41">Digoxina, carvedilol</option>
+              <option value="42">Furosemide, espironolactona y carvedilol</option>
+              <option value="43">Propranolol, enalapril, asa.</option>
+              <option value="44">DAI</option>
+              <option value="45">Nadolol</option>
+              <option value="46">Marcapasos difinitivo y propanolol</option>
+              <option value="47">Bisoprolol</option>
+              <option value="48">Flecainida</option>
+              <option value="49">ATENOLOL, AMIODARONA</option>
+              <option value="50">Dobutamina en infusion</option>
+              <option value="51">DAI mas propranolol</option>
+              <option value="52">Verapamilo</option>
+              <option value="53">Amiodarona</option>
+              <option value="54">ASA</option>
+              <option value="55">DAI mas amiodarona</option>
+              <option value="56">Metroprolol, clonazepan</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label class="col-form-label" for="sincope_desp_tra">Síncope despues del tratamiento</label>
+            <select class="form-control" formControlName="sincope_desp_tra" >
+              <option value="0">No</option>
+              <option value="1">Sí</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label class="col-form-label" for="sincope_dep_tx">Síncope despues del tx</label>
+            <select class="form-control" formControlName="sincope_dep_tx" >
+              <option value="0">No</option>
+              <option value="1">Sí</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label class="col-form-label" for="ant_miocarditis">antecedente de Miocarditis</label>
+            <select class="form-control" formControlName="ant_miocarditis" >
+              <option value="0">No</option>
+              <option value="1">Sí</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label class="col-form-label" for="miocarditis_conf">Miocarditis confirmada</label>
+            <select class="form-control" formControlName="miocarditis_conf" >
+              <option value="0">No</option>
+              <option value="1">Sí</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label class="col-form-label" for="marcapasos">Marcapasos</label>
+            <select class="form-control" formControlName="marcapasos" >
+              <option value="0">No</option>
+              <option value="1">Sí</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label class="col-form-label" for="tipo_marcapasos">Tipo de marcapasos</label>
+            <select class="form-control" formControlName="tipo_marcapasos" >
+              <option value="1">Bicameral</option>
+              <option value="2">Tricameral</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label class="col-form-label" for="tiene_dai">Tiene Dai</label>
+            <select class="form-control" formControlName="tiene_dai" >
+              <option value="0">No</option>
+              <option value="1">Sí</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label class="col-form-label" for="cambio_diagnostico">Cambio de diagnostico</label>
+            <select class="form-control" formControlName="cambio_diagnostico" >
+              <option value="0">No</option>
+              <option value="1">Sí</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label class="col-form-label" for="diagnostico_actual">Diagnóstico actual</label>
+            <select class="form-control" formControlName="diagnostico_actual" >
+              <option value="0">Miocardiopatía Dilatada</option>
+              <option value="1">Miocardiopatía Hipertrófica</option>
+              <option value="2">Miocardiopatía restrictiva</option>
+              <option value="3">Miocardiopatía No Compacatada</option>
+              <option value="4">Miocardiopatía Arritmogénica</option>
+              <option value="5">Sindrome de QT Largo</option>
+              <option value="6">Sindrome de QT corto</option>
+              <option value="7">Sindrome de Brugada</option>
+              <option value="8">Sindrome de Repolarización Precoz</option>
+              <option value="9">Sin Diagnóstico</option>
+              <option value="10">HF MS</option>
+              <option value="11">taquicardia ventricular polimorfica catecolaminérgica</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label class="col-form-label" for="motivo_cambio_diag">Motivo de cambio de diagnostico</label>
+            <select class="form-control" formControlName="motivo_cambio_diag" >
+              <option value="0">No</option>
+              <option value="1">Sí</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label class="col-form-label" for="fec_cam_diag">Fecha de cambio de diagnostico</label>
+            <input type="date" formControlName="fec_cam_diag" class="form-control">
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label class="col-form-label" for="fecha_def">Fecha de defunción</label>
+            <input type="date" formControlName="fecha_def" class="form-control">
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label class="col-form-label" for="causa_muerte">Causa de muerte</label>
+            <input type="text" class="form-control" formControlName="causa_muerte">
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label class="col-form-label" for="tiempo_ent_dx_him">tiempo entre dx en HIM y muerte en años</label>
+            <select class="form-control" formControlName="tiempo_ent_dx_him" >
+              <option value="0">No</option>
+              <option value="1">Sí</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label class="col-form-label" for="n_autopsia">numero de autopsia</label>
+            <input type="text" class="form-control" formControlName="n_autopsia">
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label class="col-form-label" for="fec_ult_rev">Fecha de la última revisión</label>
+            <input type="date" class="form-control" formControlName="fec_ult_rev">
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="mb-3">
+            <label class="col-form-label" for="fec_seg_tel">Fecha de seguimiento telefónico</label>
+            <input type="date" class="form-control" formControlName="fec_seg_tel">
+          </div>
+        </div>
+      </div>
+    </div>
+  
+    <div class="modal-footer">
+        <button class="btn btn-secondary" type="button" (click)="cerrar()">Cerrar</button>
+        <button class="btn btn-primary" type="submit">Enviar</button>
+    </div>
+  </form>
+  </div>
+  
+

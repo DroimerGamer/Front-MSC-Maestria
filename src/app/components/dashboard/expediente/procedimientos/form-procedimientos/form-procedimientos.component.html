@@ -1,0 +1,246 @@
+<div class="modal-content">
+  <form [formGroup]="this.formprocedimientos" novalidate [ngClass]="{'was-validated' : validate}" (submit)="submit(this.formprocedimientos.value)">
+    <div class="modal-header">
+      <h5 class="modal-title">Procedimientos</h5>
+      <button class="btn-close" type="button" (click)="cerrar()"></button>
+    </div>
+    <div class="modal-body">
+      <!-- Información general del DAI y del dispositivo -->
+      <div class="row">
+        <div class="col-md-12">
+          <h6>Información general del DAI y del dispositivo</h6>
+        </div>
+        <div class="col-md-4">
+          <div class="form-group">
+            <label for="dio_desc_dai">¿El DAI generó descargas?</label>
+            <input type="hidden" formControlName="id">
+            <select id="dio_desc_dai" class="form-control" formControlName="dio_desc_dai">
+              <option value="0">No</option>
+              <option value="1">Sí</option>
+            </select>
+            
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="form-group">
+            <label for="fecha_desc">Fecha de descargas</label>
+            <input type="date" id="fecha_desc" class="form-control" formControlName="fecha_desc" required>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="form-group">
+            <label for="n_desc">Número de descargas</label>
+            <input type="number" id="n_desc" class="form-control" formControlName="n_desc">
+           
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="form-group">
+            <label for="fecha_sig_desc">Fecha de la siguiente descarga</label>
+            <input type="date" id="fecha_sig_desc" class="form-control" formControlName="fecha_sig_desc">
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="form-group">
+            <label for="cambio_med">¿Cambio de medicamento?</label>
+            <select id="cambio_med" class="form-control" formControlName="cambio_med">
+              <option value="0">No</option>
+              <option value="1">Sí</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="form-group">
+            <label for="aumento_dosis_med">¿Aumento de dosis del medicamento?</label>
+            <select id="aumento_dosis_med" class="form-control" formControlName="aumento_dosis_med">
+              <option value="0">No</option>
+              <option value="1">Sí</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="form-group">
+            <label for="resincronizador">¿El paciente tiene resincronizador?</label>
+            <select id="resincronizador" class="form-control" formControlName="resincronizador">
+              <option value="0">No</option>
+              <option value="1">Sí</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="form-group">
+            <label for="fec_coloc_disp">Fecha de colocación del dispositivo</label>
+            <input type="date" id="fec_coloc_disp" class="form-control" formControlName="fec_coloc_disp">
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="form-group">
+            <label for="tiempo_ent_dx_coloc">Tiempo entre Dx y colocación (días)</label>
+            <input type="number" id="tiempo_ent_dx_coloc" class="form-control" formControlName="tiempo_ent_dx_coloc">
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="form-group">
+            <label for="rechazo_trans">¿Rechazó el trasplante?</label>
+            <select id="rechazo_trans" class="form-control" formControlName="rechazo_trans">
+              <option value="0">No</option>
+              <option value="1">Sí</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="form-group">
+            <label for="biopsia_mio">¿Biopsia miocárdica?</label>
+            <select id="biopsia_mio" class="form-control" formControlName="biopsia_mio">
+              <option value="0">No</option>
+              <option value="1">Sí</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="form-group">
+            <label for="cuantas_bio">¿Cuántas biopsias?</label>
+            <input type="number" id="cuantas_bio" class="form-control" formControlName="cuantas_bio">
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="form-group">
+            <label for="arrimias">Arritmias</label>
+            <select id="arrimias" class="form-control" formControlName="arrimias">
+              <option value="0">No</option>
+              <option value="1">Sí</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Evaluación de arritmias y evidencia de Holter -->
+      <div class="row">
+        <div class="col-md-12">
+          <h6>Evaluación de arritmias y evidencia de Holter</h6>
+        </div>
+        <div class="col-md-4">
+          <div class="form-group">
+            <label for="tipos_arrimia">Tipo de arritmia</label>
+            <select  class="form-control" id="tipos_arrimia" class="form-control" formControlName="tipos_arrimia" required>
+              <option value="0">NINGUNA</option>
+              <option value="1">TSV</option>
+              <option value="2">BAV1</option>
+              <option value="3">BAV2</option>
+              <option value="4">BAV3</option>
+              <option value="5">TV</option>
+              <option value="6">FV</option>
+              <option value="7">FA</option>
+              <option value="8">BRDHH</option>
+              <option value="9">BRIHH</option>
+              <option value="10">Flutter Auricular</option>
+              <option value="11">Bradicardia</option>
+              <option value="12">Bigeminismo</option>
+            </select>
+            <div class="invalid-feedback" *ngIf="formprocedimientos.get('tipos_arrimia')?.hasError('required') && formprocedimientos.get('tipos_arrimia')?.touched">
+              Campo requerido
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="form-group">
+            <label for="evidencia_holter">Evidencia en Holter</label>
+            <select id="evidencia_holter" class="form-control" formControlName="evidencia_holter">
+              <option value="0">No</option>
+              <option value="1">Sí</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="form-group">
+            <label for="tv">TV (Taquicardia ventricular)</label>
+            <select id="tv" class="form-control" formControlName="tv">
+              <option value="0">No</option>
+              <option value="1">Sí</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="form-group">
+            <label for="tv_ev_holter">TV evidenciada en Holter</label>
+            <select id="tv_ev_holter" class="form-control" formControlName="tv_ev_holter">
+              <option value="0">No</option>
+              <option value="1">Sí</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="form-group">
+            <label for="fv">FV (Fibrilación ventricular)</label>
+            <select id="fv" class="form-control" formControlName="fv">
+              <option value="0">No</option>
+              <option value="1">Sí</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="form-group">
+            <label for="fv_ev_holter">FV evidenciada en Holter</label>
+            <select id="fv_ev_holter" class="form-control" formControlName="fv_ev_holter">
+              <option value="0">No</option>
+              <option value="1">Sí</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Manejo y seguimiento de eventos -->
+      <div class="row">
+        <div class="col-md-12">
+          <h6>Manejo y seguimiento de eventos</h6>
+        </div>
+        <div class="col-md-4">
+          <div class="form-group">
+            <label for="fv_tv_manejo">Manejo de FV/TV</label>
+            <select id="fv_tv_manejo" class="form-control" formControlName="fv_tv_manejo">
+              <option value="0">No</option>
+              <option value="1">Sí</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="form-group">
+            <label for="sincope">Síncope</label>
+            <select id="sincope" class="form-control" formControlName="sincope">
+              <option value="0">No</option>
+              <option value="1">Sí</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="form-group">
+            <label for="evento_maligno">Evento maligno</label>
+            <select id="evento_maligno" class="form-control" formControlName="evento_maligno">
+              <option value="0">No</option>
+              <option value="1">Sí</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="form-group">
+            <label for="secuelas">Secuelas</label>
+            <select id="secuelas" class="form-control" formControlName="secuelas">
+              <option value="0">No</option>
+              <option value="1">Sí</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-md-12">
+          <div class="form-group">
+            <label for="observaciones">Observaciones</label>
+            <textarea id="observaciones" class="form-control" formControlName="observaciones"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" type="button" (click)="cerrar()">Cerrar</button>
+      <button class="btn btn-primary" type="submit">Enviar</button>
+    </div>
+  </form>
+</div>

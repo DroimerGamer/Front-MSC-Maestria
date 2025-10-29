@@ -1,0 +1,25 @@
+<div class="modal-content">
+    <form  [formGroup]="FormUsuario" (ngSubmit)="submitApplication(FormUsuario.value)" novalidate [ngClass]="{'was-validated': validate}">
+    <div class="modal-header">
+        <h5 class="modal-title">Datos de usuario</h5>
+        <button class="btn-close" type="button" (click)="cerrar()" ></button>
+    </div>
+    <div class="modal-body">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="mb-3">
+                  <label class="col-form-label" for="nombre">Nueva contraseña:</label>
+                  <input id="fc" class="form-control" type="text" formControlName="password" required="" min="1" >
+                  <input type="hidden" formArrayName="id">
+                  <div class="invalid-feedback">Por favor, ingrese el nombre.</div>
+              </div>
+              </div>        
+    </div>
+    </div>
+    <div class="modal-footer">
+        <button class="btn btn-secondary" type="button" (click)="cerrar()" >Cerrar</button>
+        <button class="btn btn-primary" type="submit">Enviar</button>
+    </div>
+  </form>
+</div>
+

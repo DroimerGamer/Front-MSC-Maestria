@@ -1,0 +1,28 @@
+$color_input : cornflowerblue;
+$color_input_hover : rgb(237, 200, 100);
+$color_white: #ffffff00;
+.modal-lg { max-width: 80% }
+
+input[type='text']{
+    height: 40px;
+}
+
+
+
+.nav-link{
+    border-color: $color_input;
+}
+
+.nav-link.active{
+    background-color: #1675c5 !important;
+    color: white !important;
+}
+
+#demo-chart{
+    width: 400px;
+    height: 400px;
+  }
+
+#tree-chart{
+    height: 500px;
+}

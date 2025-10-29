@@ -1,0 +1,76 @@
+<div class="modal-content">
+    <div class="modal-header">
+        <h5 class="modal-title">Diagnostico</h5>
+        <button class="btn-close" type="button" (click)="cerrar()"></button>
+    </div>
+    <div class="modal-body">
+      <p>Diagnóstico: <b>{{getDiagnosticoDescripcion(datosgen?.diagnostico)}} </b> </p>
+        <table class="table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Enfermedades y Síndromes</th>
+                <th>Diagnóstico y Tratamiento</th>
+                <th>Información Adicional</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b> {{ datosgen?.id }} </b></td>
+                <td>
+                  <p>Sx Andersen Tawil: <b>{{ getRespuesta(datosgen?.sx_andersen_tawil) }}</b></p>
+                  <p>Sx Timothy: <b> {{ getRespuesta(datosgen?.sx_timothy) }} </b></p>
+                  <p>Puntuacion Schwartz: <b> {{ datosgen?.puntuacion_schwartz }} </b></p>
+                  <p>Qtl Tip: <b> {{ datosgen?.qtl_tip }} </b></p>
+                  <p>Diagnóstico: <b> {{getDiagnosticoDescripcion(datosgen?.diagnostico)}} </b></p>
+                  <p>Tipo Enf: <b> {{ datosgen?.tipo_enf }} </b></p>
+                  <p>Diag Conf: <b> {{ getRespuesta(datosgen?.diag_conf) }} </b></p>
+                  <p>Conf Diag ECG: <b> {{ getRespuesta(datosgen?.conf_diag_ecg) }} </b></p>
+                  <p>Criterio Schwartz: <b> {{ datosgen?.criterio_schwartz }} </b></p>
+                  <p>Por Biopsia: <b> {{ getRespuesta(datosgen?.por_biopsia) }} </b></p>
+                  <p>Por Patologia: <b> {{ getRespuesta(datosgen?.por_patologia) }} </b></p>
+                  <p>Por Hist Familiar: <b> {{ getRespuesta(datosgen?.por_hist_familiar) }} </b></p>
+                  <p>Por Mut Gen: <b> {{ getRespuesta(datosgen?.por_mut_gen) }} </b></p>
+                </td>
+                <td>
+                  <p>Sobr Fenotipica: <b> {{ datosgen?.sobr_fenotipica }} </b></p>
+                  <p>Otro Diag: <b> {{ datosgen?.otro_diag }} </b></p>
+                  <p>Clase Fun Inic: <b> {{ datosgen?.clase_fun_inic }} </b></p>
+                  <p>Clase Fun Act: <b> {{ datosgen?.clase_fun_act }} </b></p>
+                  <p>Num Hosp Cau Card: <b> {{ datosgen?.num_hosp_cau_card }} </b></p>
+                  <p>Trat Act: <b> {{ datosgen?.trat_act }} </b></p>
+                  <p>Trat Al Dx: <b> {{ datosgen?.trat_al_dx }} </b></p>
+                  <p>Sincope Desp Tra: <b> {{ getRespuesta(datosgen?.sincope_desp_tra) }} </b></p>
+                  <p>Sincope Dep Tx: <b> {{ getRespuesta(datosgen?.sincope_dep_tx) }} </b></p>
+                  <p>Ant Miocarditis: <b> {{ getRespuesta(datosgen?.ant_miocarditis) }} </b></p>
+                  <p>Miocarditis Conf: <b> {{ getRespuesta(datosgen?.miocarditis_conf) }} </b></p>
+                  <p>Etiologia: <b> {{ datosgen?.etiologia }} </b></p>
+                </td>
+                <td>
+                  <p>Marcapasos: <b> {{ getRespuesta(datosgen?.marcapasos) }} </b></p>
+                  <p>Tipo Marcapasos: <b> {{ datosgen?.tipo_marcapasos }} </b></p>
+                  <p>Tiene Dai: <b> {{ getRespuesta(datosgen?.tiene_dai) }} </b></p>
+                  <p>Cambio Diagnostico: <b> {{ getRespuesta(datosgen?.cambio_diagnostico) }} </b></p>
+                  <p>Diagnostico Actual: <b> {{ datosgen?.diagnostico_actual }} </b></p>
+                  <p>Motivo Cambio Diag: <b> {{ datosgen?.motivo_cambio_diag }} </b></p>
+                  <p>Fec Cam Diag: <b> {{ datosgen?.fec_cam_diag | date }} </b></p>
+                  <p>Fecha Def: <b> {{ datosgen?.fecha_def | date }} </b></p>
+                  <p>Causa Muerte: <b> {{ datosgen?.causa_muerte }} </b></p>
+                  <p>Tiempo Ent Dx Him: <b> {{ datosgen?.tiempo_ent_dx_him }} </b></p>
+                  <p>N Autopsia: <b> {{ datosgen?.n_autopsia }} </b></p>
+                  <p>Fec Ult Rev: <b> {{ datosgen?.fec_ult_rev | date }} </b></p>
+                  <p>Fec Seg Tel: <b> {{ datosgen?.fec_seg_tel | date }} </b></p>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          
+    </div>
+    <div class="modal-footer">
+        <button class="btn btn-secondary" type="button" (click)="cerrar()">Cerrar</button>
+        <button class="btn btn-primary" type="submit">Enviar</button>
+    </div>
+  </div>
+  
+
+

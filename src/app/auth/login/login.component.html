@@ -1,0 +1,64 @@
+<div class="container-fluid p-0">
+    <div class="row m-0">
+        <div class="col-12 p-0">
+            <div class="login-card">
+                <div>
+                    <div>
+                        <a class="logo" [routerLink]="['/dashboard/default']">
+                            <img class="img-fluid for-light" width="200" src="assets/images/logo/logoh.png" alt="loginpage"></a>
+                    </div>
+                    <div class="login-main">
+                        <form class="theme-form" [formGroup]="loginForm" (ngSubmit)="login(loginForm.value)">
+                            <h4 class="text-center">Iniciar sesión</h4>
+                            <p class="text-center">Ingrese su usuario y contraseña para iniciar sesión
+                            </p>
+                            <div class="form-group">
+                                <label class="col-form-label">Usuario </label>
+                                <input class="form-control" type="text" required="" placeholder="username" formControlName="username">
+                           <!--   <div *ngIf="loginForm.controls['text'].touched && loginForm.controls['text'].errors?.['required']" class="text text-danger mt-1">
+                                   Email requerido
+                                </div>
+                                <div *ngIf="loginForm.controls['text'].touched && loginForm.controls['text'].errors?.['email']" class="text text-danger mt-1">
+                                Invalid Email 
+                            </div> -->
+                            </div>
+                            <div class="form-group">
+                                <label class="col-form-label">Contraseña</label>
+                                <div class="form-input position-relative">
+                                    <input class="form-control" type="password" name="login[password]"
+                                        [type]="show ? 'text' : 'password'" required="" placeholder="*********" formControlName="password">
+                                    <div class="show-hide" (click)="showPassword()" *ngIf="!show">
+                                        <span class="show"></span>
+                                    </div>
+                                    <div class="show-hide" (click)="showPassword()" *ngIf="show">
+                                        <span class="show"></span>
+                                    </div>
+                                    <div *ngIf="loginForm.controls['password'].touched && loginForm.controls['password'].errors?.['required']" class="text text-danger mt-1">
+                                        Contraseña requerida
+                                    </div>
+                                    <div *ngIf="loginError" class="text text-danger mt-1">
+                                        {{ loginError }}
+                                      </div>
+                                </div>
+                            </div>
+                            <div class="form-group mb-0">
+                                <div class="checkbox p-0">
+                                    <input id="checkbox1" type="checkbox">
+                                    <label class="text-muted" for="checkbox1">Recordar contraseña</label>
+                                </div>
+                                <a class="link" [routerLink]="['/authentication/forgot-password']">Recuperar contraseña</a>
+                                <div class="text-end mt-3">
+                                    <button class="btn btn-primary btn-block w-100" type="submit" >Ingresar </button>
+                                </div>
+            
+                          
+                                <div style="color:red; text-align: center; font-size: 1.2em; margin-top: 10px;" *ngIf="this.msg != ''"> {{this.msg}}</div>
+                            </div>
+                          
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>>
